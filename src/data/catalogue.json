@@ -1,0 +1,2192 @@
+[
+ {
+  "id": "1x1-arena",
+  "name": "1x1 Arena",
+  "edition": "",
+  "workshopId": "3602945634",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/1x1-arena.webp",
+  "file": "maps/files/1x1-arena.shmap",
+  "fileSize": 576219,
+  "briefing": "How to play? \nJust set to 7x taxes and fight!\n+220 Popularity, which means you dont need to reduce taxes to build an army quickly\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts\nSupply caches give 40 stone, 10 armor, 7 maces, and 400 gold  to the each players every 30 seconds \n2k gold at the start\n10 Crossbowmen at the start\nGold caches outside give 60 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2000,
+   "res": null,
+   "food": null,
+   "weap": null,
+   "pt": null,
+   "notes": "+220 popularity",
+   "source": "Steam"
+  },
+  "pt": null,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "600-0",
+  "name": "600 0",
+  "edition": "",
+  "workshopId": "3412561421",
+  "category": "unique",
+  "players": "1v1",
+  "thumb": "maps/thumbs/600-0.webp",
+  "file": "maps/files/600-0.shmap",
+  "fileSize": 578490,
+  "briefing": "600k 0 peace time 0 food / no food buy all on catapult vs troops allowed",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 600000,
+   "res": "med",
+   "food": "none",
+   "weap": null,
+   "pt": 0,
+   "notes": "0 food + no food buy. All on. Catapults vs troops allowed. The player who picks it must play the top position.",
+   "source": "2025"
+  },
+  "active": true,
+  "pt": 0,
+  "current": true
+ },
+ {
+  "id": "aldeias",
+  "name": "Aldeias",
+  "edition": "",
+  "workshopId": "3457863048",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/aldeias.webp",
+  "file": "maps/files/aldeias.shmap",
+  "fileSize": 2047823,
+  "briefing": "NO Burning Carts, Conscripts, Slaves, Big Towers\n36 Trees\n20 Crossbowmen\nWeapon caches give 3 armor per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "arena-of-valor-2024",
+  "name": "Arena of Valor",
+  "edition": "2024",
+  "workshopId": "3308939123",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/arena-of-valor-2024.webp",
+  "file": "maps/files/arena-of-valor-2024.shmap",
+  "fileSize": 819110,
+  "briefing": "NO: pikes workshop, fletcher, trebuchet, towers / fire ( (don't block fire in game / Balista vs buildings is not allowed)\nStarting goods: 1000 gold, low res, low food, no weapons, 20 houses\nPeace: 10\nintended difficulty level: 3",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "low",
+   "food": "low",
+   "weap": "none",
+   "pt": 10,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "around-the-volcano-2023",
+  "name": "Around the Volcano",
+  "edition": "",
+  "workshopId": "3113849362",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/around-the-volcano-2023.webp",
+  "file": "maps/files/around-the-volcano-2023.shmap",
+  "fileSize": 1083397,
+  "briefing": "NO Big Towers, Conscripts, Barricades, Slaves\n36 Trees\n15 Crossbowmen\nWeapon caches give 3 armor per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 500,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 10,
+   "notes": "All on. No trebuchet bug.",
+   "source": "2023"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "around-the-volcano-2024",
+  "name": "Around the Volcano",
+  "edition": "2024",
+  "workshopId": "3440808920",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/around-the-volcano-2024.webp",
+  "file": "maps/files/around-the-volcano-2024.shmap",
+  "fileSize": 1049105,
+  "briefing": "NO: buying weapons / food buildings / tax buildings (there are inn and church) / fire (don't block fire in game / Balista vs buildings is not allowed) \nStarting goods: 2500 gold, no res, no food, no weapons, 18 houses\nPeace: 10\nintended difficulty level: 4",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "none",
+   "food": "none",
+   "weap": "none",
+   "pt": 10,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 10,
+  "current": false
+ },
+ {
+  "id": "barren-lands-2023",
+  "name": "Barren Lands",
+  "edition": "",
+  "workshopId": "3092113828",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/barren-lands-2023.webp",
+  "file": "maps/files/barren-lands-2023.shmap",
+  "fileSize": 850169,
+  "briefing": "NO Conscripts, Slaves, Burning Carts, Big Towers\n15 Crossbowmen in the base, 5 Crossbowmen on the hill\nResource caches give 6 iron per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 7500,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 10,
+   "notes": "All on. No trebuchet bug.",
+   "source": "2023"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "basin",
+  "name": "Basin",
+  "edition": "",
+  "workshopId": "3632625032",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/basin.webp",
+  "file": "maps/files/basin.shmap",
+  "fileSize": 881130,
+  "briefing": "NO Towers, Stairs, Walls, Conscripts, Slaves, Horse Archers, Burning Carts, Mantlets\n36 Trees\nWeapon caches give 2 swords per 90 seconds\nResources cache give 50 wood per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "battleground",
+  "name": "Battleground",
+  "edition": "",
+  "workshopId": "",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/battleground.webp",
+  "file": "maps/files/battleground.shmap",
+  "fileSize": 732507,
+  "briefing": "NO Big Towers, Barricades, Conscripts\nGold caches give 40 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "border-dispute",
+  "name": "Border Dispute",
+  "edition": "",
+  "workshopId": "3477149796",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/border-dispute.webp",
+  "file": "maps/files/border-dispute.shmap",
+  "fileSize": 745353,
+  "briefing": "NO Trebuchets, Burning carts, Conscripts\nBoth players have 45 trees\nResources caches give 4 iron per min",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "cauldron",
+  "name": "Cauldron",
+  "edition": "",
+  "workshopId": "3042564329",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/cauldron.webp",
+  "file": "maps/files/cauldron.shmap",
+  "fileSize": 2351114,
+  "briefing": "NO Burning Carts, Conscripts\n20 Trees\nBoth players have 12 crosbowmen and 8 swordsmen\nSiege camps can be built outside the bases",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 0,
+   "notes": "All on. Catapults vs troops allowed.",
+   "source": "2023"
+  },
+  "active": true,
+  "pt": 0,
+  "current": true
+ },
+ {
+  "id": "cauldron-2024",
+  "name": "Cauldron",
+  "edition": "2024",
+  "workshopId": "3277951402",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/cauldron-2024.webp",
+  "file": "maps/files/cauldron-2024.shmap",
+  "fileSize": 2157666,
+  "briefing": "NO: fire (don't block fire in game)\nStarting goods: 1500 gold, med goods, 3 houses\nPeace: 0\nintended difficulty: 4",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1500,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 0,
+   "notes": "All on.",
+   "source": "2025"
+  },
+  "active": false,
+  "pt": 0,
+  "current": false
+ },
+ {
+  "id": "crownhill",
+  "name": "Crownhill",
+  "edition": "",
+  "workshopId": "3575087150",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/crownhill.webp",
+  "file": "maps/files/crownhill.shmap",
+  "fileSize": 1133420,
+  "briefing": "No Big towers, Conscripts, Slaves\n30 Crossbowmen\n40 Trees\nGold cache gives 120 gold per minute\nResource caches give 6 iron and 40 wood per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "daruun",
+  "name": "Daruun",
+  "edition": "",
+  "workshopId": "3631798101",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/daruun.webp",
+  "file": "maps/files/daruun.shmap",
+  "fileSize": 964123,
+  "briefing": "NO Towers, Burning Carts, Conscripts, Slaves, Horse Archers\n5 Crossbowmen\nBoth players receive 8 spears per minute\nWeapon caches give 2 swords per 90 seconds\nResource caches give 3 iron per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "death-in-the-sand-2023",
+  "name": "Death in the Sand",
+  "edition": "",
+  "workshopId": "3092102068",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/death-in-the-sand-2023.webp",
+  "file": "maps/files/death-in-the-sand-2023.shmap",
+  "fileSize": 1531304,
+  "briefing": "NO Conscripts, Burning Carts, Big Towers\n20 Trees\nBoth players receive 2 armor, 2 maces, and 2 swords per minute\nBoth players have 5 crossbowmen\nSiege camps can be built outside",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 500,
+   "res": "low",
+   "food": "low",
+   "weap": "low",
+   "pt": 5,
+   "notes": "All on.",
+   "source": "2023"
+  },
+  "active": true,
+  "pt": 5,
+  "current": true
+ },
+ {
+  "id": "death-maze",
+  "name": "Death Maze",
+  "edition": "",
+  "workshopId": "3844866481",
+  "category": "hybrid",
+  "players": "1v1",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "high",
+   "food": "none",
+   "weap": "high",
+   "pt": 1,
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "thumb": "maps/thumbs/death-maze.webp",
+  "file": "maps/files/death-maze.shmap",
+  "fileSize": 420141,
+  "briefing": "Rules: 2500 gold, high goods, no food, 1m peace time. +220 Popularity\nNO tax or food buildings, Big Towers, Barricades, Slaves, Conscripts, pikes, fire carts\nSupply caches give 300 wood, 30 stone, 6 maces, 60 gold every 30s / Supply caches in maze gives 1 iron every 20s / supply cahces outside the maze gives 15 wood every 15s",
+  "current": true
+ },
+ {
+  "id": "desert-arena-2024",
+  "name": "Desert arena",
+  "edition": "2024",
+  "workshopId": "",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/desert-arena-2024.webp",
+  "file": "maps/files/desert-arena-2024.shmap",
+  "fileSize": 541825,
+  "briefing": "NO:big towers / buying weapons / fire carts\nStarting goods: 0 gold, high res, high food, high weapons, 3 houses, 8 crossbow and 4 pikes, stocks in base give 6 spears, 3 armor, 2 swords, 1 pike, 1 mace, stocks around middle give 1 mace, stocks close to corners give 2 maces\nPeace: 5",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 0,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "desert-bandits",
+  "name": "Desert Bandits",
+  "edition": "",
+  "workshopId": "3846225103",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/desert-bandits.webp",
+  "file": "maps/files/desert-bandits.shmap",
+  "fileSize": 429848,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes, towers, assasins \nSupply caches give 15 stone, 5 armorer, 10 archer, 10 maces, 450 gold every 30s / Supply caches in black island give 1 armorer every90s, other supply caches in green land gives 1 mace every 90s / supply caches in brown land gives 1 bow, 1 xbow every 90s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "desert-master-2024",
+  "name": "Desert Master",
+  "edition": "2024",
+  "workshopId": "3276858481",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/desert-master-2024.webp",
+  "file": "maps/files/desert-master-2024.shmap",
+  "fileSize": 544992,
+  "briefing": "NO: buying weapons\nStarting goods: 500 gold, med res, med food, high weapons, 5 houses \nPeace: 5\nintended difficulty level: 3",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 500,
+   "res": "med",
+   "food": "med",
+   "weap": "high",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "desert-spires-2024",
+  "name": "Desert Spires",
+  "edition": "2024",
+  "workshopId": "3430640748",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/desert-spires-2024.webp",
+  "file": "maps/files/desert-spires-2024.shmap",
+  "fileSize": 533188,
+  "briefing": "NO: fire carts  / horse archer / cons / slaves / big towers\nStarting goods: 5000 gold, high res, high food, no weapons, 15 houses, stocks give 2 maces\nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 5000,
+   "res": "high",
+   "food": "high",
+   "weap": "none",
+   "pt": 10,
+   "notes": "All on. Catapults vs troops allowed. No fire carts.",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "desert-winds",
+  "name": "Desert Winds",
+  "edition": "",
+  "workshopId": "3013753337",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/desert-winds.webp",
+  "file": "maps/files/desert-winds.shmap",
+  "fileSize": 1109403,
+  "briefing": "NO Fire carts, Conscripts\nBoth players have 20 crossbowmen\nSiege camps can be built outside the bases",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "divided-land",
+  "name": "Divided Land",
+  "edition": "",
+  "workshopId": "3461016777",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/divided-land.webp",
+  "file": "maps/files/divided-land.shmap",
+  "fileSize": 1000354,
+  "briefing": "NO Conscripts, Big towers, Pikes workshops, Barricades, Burning Carts\n14 Houses\n20 Crossbowmen\n44 Trees\nWeapon caches give 2 maces per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "duel-in-the-middle",
+  "name": "Duel in the Middle",
+  "edition": "",
+  "workshopId": "3039932229",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/duel-in-the-middle.webp",
+  "file": "maps/files/duel-in-the-middle.shmap",
+  "fileSize": 1696849,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1500,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 10,
+   "notes": "All on. No barricades. Building limit 100. Catapults vs troops allowed.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 10,
+  "current": false
+ },
+ {
+  "id": "enclosed",
+  "name": "Enclosed",
+  "edition": "",
+  "workshopId": "3457761580",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/enclosed.webp",
+  "file": "maps/files/enclosed.shmap",
+  "fileSize": 698219,
+  "briefing": "NO Big Towers, Conscripts, Slaves, Barricades, Horse archers\n9 Houses\n20 Trees\nGold cache gives 100 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "fernir",
+  "name": "Fernir",
+  "edition": "",
+  "workshopId": "3084023988",
+  "category": "unique",
+  "players": "1v1",
+  "thumb": "maps/thumbs/fernir.webp",
+  "file": "maps/files/fernir.shmap",
+  "fileSize": 2265291,
+  "briefing": "FerniR\nA remake of the Nobuynosell map, adapted from 2v2 to a competitive 1v1 version. Rules: No Buy, No Sell, 1k Gold, Medium Resources, No Weapons, 5-Minute Peace Time (All On), No Shields, No Recruits, No Archers.\n\nMade by Letonetma",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "none",
+   "pt": 5,
+   "notes": "No buy / no sell. All on.",
+   "source": "2025"
+  },
+  "active": true,
+  "pt": 5,
+  "current": true
+ },
+ {
+  "id": "fortress",
+  "name": "Fortress",
+  "edition": "",
+  "workshopId": "3474007406",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/fortress.webp",
+  "file": "maps/files/fortress.shmap",
+  "fileSize": 650143,
+  "briefing": "NO Conscripts, Slaves, Burning Carts, Pikemen, Big Towers, \nGold caches give 70 gold per minute\nResource caches in the middle give 50 wood per minute\n20 Crossbowmen\n40 Trees",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "galatia-2023",
+  "name": "Galatia",
+  "edition": "",
+  "workshopId": "3091954772",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/galatia-2023.webp",
+  "file": "maps/files/galatia-2023.shmap",
+  "fileSize": 1282562,
+  "briefing": "NO Burning carts, Barricades, Man trap, Pikes workshops\nGold caches give 40 gold per minute\n38 Trees",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 100,
+   "res": "vlow",
+   "food": "vlow",
+   "weap": "vlow",
+   "pt": 15,
+   "notes": "No burning carts, no barricades, no man traps. Catapults vs troops allowed.",
+   "source": "2023"
+  },
+  "active": true,
+  "pt": 15,
+  "current": true
+ },
+ {
+  "id": "gloomy",
+  "name": "Gloomy",
+  "edition": "",
+  "workshopId": "3473384544",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/gloomy.webp",
+  "file": "maps/files/gloomy.shmap",
+  "fileSize": 689261,
+  "briefing": "NO Burning Carts, Towers, Conscripts, Slaves\nResources cache give 6 iron per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "glory-heights-2024",
+  "name": "Glory Heights",
+  "edition": "2024",
+  "workshopId": "3443257893",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/glory-heights-2024.webp",
+  "file": "maps/files/glory-heights-2024.shmap",
+  "fileSize": 515306,
+  "briefing": "NO:church, inn / walls / towers / fire carts / cons / slaves / pikes ws\nStarting goods: 3750 gold, low res, high food, very high weapons weapons, 16 houses, 12 crossbows, stocks in middle give 8 iron, stocks in sides give 2 maces\nPeace: 5",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 3750,
+   "res": "low",
+   "food": "high",
+   "weap": "vhigh",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 5,
+  "current": true
+ },
+ {
+  "id": "gorge-2024",
+  "name": "Gorge",
+  "edition": "2024",
+  "workshopId": "3322307997",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/gorge-2024.webp",
+  "file": "maps/files/gorge-2024.shmap",
+  "fileSize": 535477,
+  "briefing": "NO: pikes ws, horse archers\nStarting goods: 3750 gold, high res, high food, high weapons, 18 houses, stocks in middle give 3 pikes, in very sides give 1 pike, rest give 2 \nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 3750,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 10,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "grasslands-2023",
+  "name": "Grasslands",
+  "edition": "2023",
+  "workshopId": "3092096605",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/grasslands-2023.webp",
+  "file": "maps/files/grasslands-2023.shmap",
+  "fileSize": 1202418,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 250,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 5,
+   "notes": "All on. No trebuchet bug. Building limit 100.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "hakerxus-archer",
+  "name": "Hakerxus Archer",
+  "edition": "",
+  "workshopId": "3428767715",
+  "category": "unique",
+  "players": "1v1",
+  "thumb": "maps/thumbs/hakerxus-archer.webp",
+  "file": "maps/files/hakerxus-archer.shmap",
+  "fileSize": 4931378,
+  "briefing": "Hakerxus-Archer map -- 7,5k 5pt / very high food / medium weapons / medium resources / medium starting army / no catapults vs troops / all off",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 7500,
+   "res": "med",
+   "food": "vhigh",
+   "weap": "med",
+   "pt": 5,
+   "notes": "Medium starting army. All off.",
+   "source": "2025"
+  },
+  "active": true,
+  "pt": 5,
+  "current": true
+ },
+ {
+  "id": "hamada",
+  "name": "Hamada",
+  "edition": "",
+  "workshopId": "3453702823",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/hamada.webp",
+  "file": "maps/files/hamada.shmap",
+  "fileSize": 568835,
+  "briefing": "NO Slaves, Horse Archers, Arabian Archers, Burning Carts, Conscripts\n- 10 Trees\n- 3 Houses\n- 5 Armor and 5 crossbows at the start\n- Resource caches give 4 iron per minute\n- Siege camps can be built outside",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "igi-1v1-jf",
+  "name": "Igi 1v1 JF",
+  "edition": "",
+  "workshopId": "3504479556",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/igi-1v1-jf.webp",
+  "file": "maps/files/igi-1v1-jf.shmap",
+  "fileSize": 1270992,
+  "briefing": "NO Conscript, Big Towers, Barricades",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "igi-balance-2023",
+  "name": "Igi Balance",
+  "edition": "2023",
+  "workshopId": "3091132657",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/igi-balance-2023.webp",
+  "file": "maps/files/igi-balance-2023.shmap",
+  "fileSize": 980636,
+  "briefing": "NO Conscript, Big Towers, Barricades",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 15,
+   "notes": "All on. No barricades. Building limit 100.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 15,
+  "current": false
+ },
+ {
+  "id": "inflation",
+  "name": "Inflation",
+  "edition": "",
+  "workshopId": "3846332293",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/inflation.webp",
+  "file": "maps/files/inflation.shmap",
+  "fileSize": 437121,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, cata, xbows, horse archers, assassins \nSupply caches give 50 stone, 1000  gold every 30s / supply caches out the main base all give 30 gold every 60s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "iron-warriors-2024",
+  "name": "Iron Warriors",
+  "edition": "2024",
+  "workshopId": "3278140824",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/iron-warriors-2024.webp",
+  "file": "maps/files/iron-warriors-2024.shmap",
+  "fileSize": 478213,
+  "briefing": "NO: pikes ws / armorer / fire (don't block fire in game)\nStarting goods: 7500 gold, low res, low food, no weapons, 15 houses\nPeace: 10\nintended difficulty level: 2",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 7500,
+   "res": "low",
+   "food": "low",
+   "weap": "none",
+   "pt": 10,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 10,
+  "current": false
+ },
+ {
+  "id": "iron-will",
+  "name": "Iron Will",
+  "edition": "",
+  "workshopId": "3580161916",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/iron-will.webp",
+  "file": "maps/files/iron-will.shmap",
+  "fileSize": 638405,
+  "briefing": "NO Big Towers, Conscripts, Horse Archers, Slaves, Burning Carts\n12 Trees near the bases, 42 trees in the corners\nWeapon caches give 2 swords per minute\nWeapon cache in the pit gives 2 armor per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "king-of-the-hill",
+  "name": "King of the Hill",
+  "edition": "",
+  "workshopId": "3843919989",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/king-of-the-hill.webp",
+  "file": "maps/files/king-of-the-hill.shmap",
+  "fileSize": 417584,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, archer, arabian archer, xbows, pikes \nSupply caches give 30 stone, 15 armor, 5 maces, 20 swords, 450 gold every 30s / Supply caches around hill gives 1 armorer per minute / Supply caches away from the hill gives 2 swaords per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "kurgan",
+  "name": "Kurgan",
+  "edition": "",
+  "workshopId": "3477165793",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/kurgan.webp",
+  "file": "maps/files/kurgan.shmap",
+  "fileSize": 771701,
+  "briefing": "NO Conscripts, Towers, Slaves, Pikemen\n50 Trees\n15 Armor and 15 crossbow at the start\nGold caches give 40 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "land-of-chivalry-2024",
+  "name": "Land of Chivalry",
+  "edition": "2024",
+  "workshopId": "3278057507",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/land-of-chivalry-2024.webp",
+  "file": "maps/files/land-of-chivalry-2024.shmap",
+  "fileSize": 628530,
+  "briefing": "NO: towers / armorer ws / pikes / cata vs troops / treb / fire / horse archer / cons / slaves / wagons\nStarting goods:3750 gold, low res, very high food, no weapons, 28 houses, stocks give 8 iron / in base give 300 gold / 10 sassnid\nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 3750,
+   "res": "low",
+   "food": "vhigh",
+   "weap": "none",
+   "pt": 10,
+   "notes": "All off.",
+   "source": "2025"
+  },
+  "active": false,
+  "pt": 10,
+  "current": false
+ },
+ {
+  "id": "land-of-chivalry",
+  "name": "Land of Chivalry",
+  "edition": "",
+  "workshopId": "3844577693",
+  "category": "hybrid",
+  "players": "1v1",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "high",
+   "food": "none",
+   "weap": "high",
+   "pt": 1,
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "thumb": "maps/thumbs/land-of-chivalry.webp",
+  "file": "maps/files/land-of-chivalry.shmap",
+  "fileSize": 444042,
+  "briefing": "Rules: 2500 gold, high goods, no food, 1m peace time. +220 Popularity, 10 houses\nNO tax or food buildings, armorer workshop, Big Towers, Barricades, Slaves, Conscripts, pikes, horse archer, engine towers, trebs, towers\nSupply caches give 250 wood, 50 stone, 5 armorer, 250 gold every 30s / Supply caches in the map give 1 armorer each 60s, in blank land it is 1 armorer every 30s",
+  "current": true
+ },
+ {
+  "id": "land-of-freedom-2024",
+  "name": "Land of Freedom",
+  "edition": "2024",
+  "workshopId": "3309112594",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/land-of-freedom-2024.webp",
+  "file": "maps/files/land-of-freedom-2024.shmap",
+  "fileSize": 871436,
+  "briefing": "NO: armorer / slaves / cons \nStarting goods: 1500 gold, med res, med food, no weapons, 5 houses, +20, stocks give 4 iron, in base they give 150 stone \nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1500,
+   "res": "med",
+   "food": "med",
+   "weap": "none",
+   "pt": 10,
+   "notes": "5 houses. All on.",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "lowland",
+  "name": "Lowland",
+  "edition": "",
+  "workshopId": "2950628234",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/lowland.webp",
+  "file": "maps/files/lowland.shmap",
+  "fileSize": 1372540,
+  "briefing": "NO Burning Carts, Conscripts\nResource cache give 10  iron and 40 stone per minute\nBoth players have 84 trees\nBoth players have 20 crossbowmen",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 10,
+   "notes": "All off.",
+   "source": "2023"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "mars",
+  "name": "Mars",
+  "edition": "",
+  "workshopId": "3425103316",
+  "category": "unique",
+  "players": "1v1",
+  "thumb": "maps/thumbs/mars.webp",
+  "file": "maps/files/mars.shmap",
+  "fileSize": 2125034,
+  "briefing": "Mars FWW 2018 remake for competitive 1vs1\nRules: 7,5k Max Resuources 10 peace time All Off Catapults vs Troops On",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 75000,
+   "res": "vhigh",
+   "food": "vhigh",
+   "weap": null,
+   "pt": 10,
+   "notes": "All off.",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "mars-1v1-with-2-villages-2023",
+  "name": "Mars 1v1 with 2 Villages",
+  "edition": "2023",
+  "workshopId": "3092119159",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/mars-1v1-with-2-villages-2023.webp",
+  "file": "maps/files/mars-1v1-with-2-villages-2023.shmap",
+  "fileSize": 1680351,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 7500,
+   "res": "vhigh",
+   "food": "vhigh",
+   "weap": "vhigh",
+   "pt": 10,
+   "notes": "All on. No buy weapons. Building limit 100. Catapults vs troops allowed.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 10,
+  "current": false
+ },
+ {
+  "id": "mars-wood-2023",
+  "name": "Mars Wood",
+  "edition": "2023",
+  "workshopId": "3092077249",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/mars-wood-2023.webp",
+  "file": "maps/files/mars-wood-2023.shmap",
+  "fileSize": 2212213,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 0,
+   "res": "low",
+   "food": "vlow",
+   "weap": "vhigh",
+   "pt": 0,
+   "notes": "All on. No trade.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 0,
+  "current": false
+ },
+ {
+  "id": "merjanada",
+  "name": "Merjanada",
+  "edition": "",
+  "workshopId": "3481934255",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/merjanada.webp",
+  "file": "maps/files/merjanada.shmap",
+  "fileSize": 2074461,
+  "briefing": "NO Conscirpts\nResource cache gives 5 iron per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "migration",
+  "name": "Migration",
+  "edition": "2024",
+  "workshopId": "3278015683",
+  "category": "eco",
+  "players": "1v1",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 5000,
+   "res": "low",
+   "food": "high",
+   "weap": "none",
+   "pt": 10,
+   "notes": "",
+   "source": "map file"
+  },
+  "pt": 10,
+  "active": true,
+  "thumb": "maps/thumbs/migration.webp",
+  "file": "maps/files/migration.shmap",
+  "fileSize": 630602,
+  "briefing": "NO: workshops \nStarting goods: 5000 gold, low res, high food, no weapons, 20 houses\nPeace: 10\nintended difficulty level: 3",
+  "current": true
+ },
+ {
+  "id": "mongolian-land",
+  "name": "Mongolian Land",
+  "edition": "",
+  "workshopId": "3838837241",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/mongolian-land.webp",
+  "file": "maps/files/mongolian-land.shmap",
+  "fileSize": 419270,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes \nSupply caches give 25 stone, 5 armor, 10 maces, 250 gold every 30s / Supply caches in black island give 1 mace every 90s, other supply caches gives 1 armorer every 120s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "monolith",
+  "name": "Monolith",
+  "edition": "2024",
+  "workshopId": "3320841957",
+  "category": "eco",
+  "players": "1v1",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 3750,
+   "res": "low",
+   "food": "high",
+   "weap": "none",
+   "pt": 10,
+   "notes": "",
+   "source": "map file"
+  },
+  "pt": 10,
+  "active": true,
+  "thumb": "maps/thumbs/monolith.webp",
+  "file": "maps/files/monolith.shmap",
+  "fileSize": 487113,
+  "briefing": "NO: crossbow / church / inn / hop farms / cons / slaves / manlets \nStarting goods: 3750 gold, low res, high food, no weapons, 16 houses, 40 populairty / stocks in base give 100 stone, 5 pikes, 5 armorer, 10 maces, 10 swords / stocks around middle gives 3 maces / stocks in sides give 2 swords\nPeace: 10",
+  "current": true
+ },
+ {
+  "id": "moon-map",
+  "name": "Moon Map",
+  "edition": "",
+  "workshopId": "",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/moon-map.webp",
+  "file": "maps/files/moon-map.shmap",
+  "fileSize": 326169,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 5,
+   "notes": "All on. No grand towers. Catapults vs troops allowed. No trebuchet bug.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "mountain-pass",
+  "name": "Mountain Pass",
+  "edition": "",
+  "workshopId": "3838792515",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/mountain-pass.webp",
+  "file": "maps/files/mountain-pass.shmap",
+  "fileSize": 749229,
+  "briefing": "NO: big towers / pike ws\nStarting goods: 5000, high res, high weapons, high food / 18 houses / stocks gives 5 maces \nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 5000,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 10,
+   "notes": "All on. Catapults vs troops allowed. No weapons buy.",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "mountain-range",
+  "name": "Mountain Range",
+  "edition": "",
+  "workshopId": "3838805265",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/mountain-range.webp",
+  "file": "maps/files/mountain-range.shmap",
+  "fileSize": 979146,
+  "briefing": "NO: Fire, walls, gates, big towers \nStarting goods: 500, low res, low food, low weapons / 6 houses / stocks in base area gives 2 maces / stocks in middle give 1 mace \nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 500,
+   "res": "low",
+   "food": "low",
+   "weap": "low",
+   "pt": 10,
+   "notes": "All on. No European archers, no fire carts. Catapults vs troops allowed.",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 10,
+  "current": true
+ },
+ {
+  "id": "muspelheim",
+  "name": "Muspelheim",
+  "edition": "",
+  "workshopId": "3461443429",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/muspelheim.webp",
+  "file": "maps/files/muspelheim.shmap",
+  "fileSize": 1619912,
+  "briefing": "NO Horse Archers\n\nResources cache gives 3 iron per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "necropolis",
+  "name": "Necropolis",
+  "edition": "",
+  "workshopId": "3473452627",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/necropolis.webp",
+  "file": "maps/files/necropolis.shmap",
+  "fileSize": 785240,
+  "briefing": "NO Conscripts, Armourer Workshops, Weaponsmith Workshops, Big Towers, Barricades, Slaves\n57 Trees\nGold cache give 50 gold per minute\nWeapon cache give 3 armour per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "oasis-2023",
+  "name": "Oasis",
+  "edition": "2023",
+  "workshopId": "3092109106",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/oasis-2023.webp",
+  "file": "maps/files/oasis-2023.shmap",
+  "fileSize": 638943,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 50,
+   "res": "vlow",
+   "food": "vlow",
+   "weap": "vlow",
+   "pt": 0,
+   "notes": "No trebuchets, no fire, no towers.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 0,
+  "current": false
+ },
+ {
+  "id": "piedmont",
+  "name": "Piedmont",
+  "edition": "",
+  "workshopId": "3461027044",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/piedmont.webp",
+  "file": "maps/files/piedmont.shmap",
+  "fileSize": 2599989,
+  "briefing": "NO Conscripts, Big Towers, Slaves\n15 crossbowmen in the bases and 15 on the big towers\n54 Trees",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "prairie-2024",
+  "name": "Prairie",
+  "edition": "2024",
+  "workshopId": "3433511941",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/prairie-2024.webp",
+  "file": "maps/files/prairie-2024.shmap",
+  "fileSize": 694395,
+  "briefing": "NO: buying weapons / fire (don't block fire in game / Balista vs buildings is not allowed)\nStarting goods: 5000 gold, low res, low food, very high weapons, 18 houses\nPeace: 5\nintended difficulty level: 4",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 5000,
+   "res": "low",
+   "food": "low",
+   "weap": "vhigh",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 5,
+  "current": true
+ },
+ {
+  "id": "prisa",
+  "name": "Prisa",
+  "edition": "",
+  "workshopId": "3445090738",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/prisa.webp",
+  "file": "maps/files/prisa.shmap",
+  "fileSize": 1558752,
+  "briefing": "NO Trebuchets, Big Towers, Barricades, Conscripts, Slaves, Burning Carts\n32 Trees\n30 Crossbowmen\nResources caches give 12 iron per minute\nWeapon caches give 2 swords and 1 crossbow per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "riverbed",
+  "name": "Riverbed",
+  "edition": "",
+  "workshopId": "3481942385",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/riverbed.webp",
+  "file": "maps/files/riverbed.shmap",
+  "fileSize": 1021766,
+  "briefing": "NO Barricades, Conscripts, Horse Archers\n60 Trees\nGold caches give 30 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "rush-to-the-villages",
+  "name": "Rush to the Villages",
+  "edition": "",
+  "workshopId": "3016653093",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/rush-to-the-villages.webp",
+  "file": "maps/files/rush-to-the-villages.shmap",
+  "fileSize": 658139,
+  "briefing": "NO Conscripts, Dairy Farms, Apple Farms, Meat Farms\nBoth players have 45 trees \nApple villages give 55 apple, Dairy gives 45 cheese, Meat gives 55 meat per minute\nResources cache gives 8 iron per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 7500,
+   "res": "vhigh",
+   "food": "vhigh",
+   "weap": "vhigh",
+   "pt": 5,
+   "notes": "All on. No barricades.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "scorched-valley-2024",
+  "name": "Scorched Valley",
+  "edition": "2024",
+  "workshopId": "3445139364",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/scorched-valley-2024.webp",
+  "file": "maps/files/scorched-valley-2024.shmap",
+  "fileSize": 558055,
+  "briefing": "NO: selling food / armorer / fletcher / cons / slaves / horse archers / fire carts / arbian archers / spears / tax buildings \nStarting goods: 1500, no res, no weapons, endless food / +80 / 12 houses / stocks in upper land gives 4 armor / stocks in lowland gives 40 gold / in base they give 50 stone and 10 iron / stock in middle square give 15 iron each 2m \nPeace: 5",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1500,
+   "res": "none",
+   "food": null,
+   "weap": "none",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "scorched-valley",
+  "name": "Scorched Valley",
+  "edition": "",
+  "workshopId": "3848028722",
+  "category": "hybrid",
+  "players": "1v1",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "thumb": "maps/thumbs/scorched-valley.webp",
+  "file": "maps/files/scorched-valley.shmap",
+  "fileSize": 554379,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity, 6 houses\nNO tax or food buildings, armorer workshop, pike workshop, Big Towers, Barricades, Slaves, Conscripts, horse archer \nSupply caches give 150 wood, 20 stone, 4 armorer, 0 gold every 30s / Supply caches in upper land gives 15 wood every 20s / supply cashes in lower land gives 1 iron every 12s",
+  "current": true
+ },
+ {
+  "id": "siamese",
+  "name": "Siamese",
+  "edition": "",
+  "workshopId": "3440045920",
+  "category": "unique",
+  "players": "1v1",
+  "thumb": "maps/thumbs/siamese.webp",
+  "file": "maps/files/siamese.shmap",
+  "fileSize": 6597086,
+  "briefing": "Siamese rules:1k gold medium res medium weapons 0 peace time all on , catapults vs troops allowed tax -7 max pop 8 +220 popularity",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": null,
+   "weap": "med",
+   "pt": 0,
+   "notes": "All on. Catapults vs troops allowed.",
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 0,
+  "current": true
+ },
+ {
+  "id": "slopes",
+  "name": "Slopes",
+  "edition": "",
+  "workshopId": "3507881057",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/slopes.webp",
+  "file": "maps/files/slopes.shmap",
+  "fileSize": 1112839,
+  "briefing": "NO Big towers, Barricades, Conscripts, Slaves, Horse Archers\n60 Trees\nResource caches give 50 wood per minute\nGold cache gives 60 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "stone-pass",
+  "name": "Stone Pass",
+  "edition": "",
+  "workshopId": "2946136152",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/stone-pass.webp",
+  "file": "maps/files/stone-pass.shmap",
+  "fileSize": 1371527,
+  "briefing": "NO Pike Workshops, Conscripts, Barricades, Big Towers\n- 48 Trees\n- 20 Crossbowmen\n- Resource caches give 50 stone per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "encirpit",
+  "name": "Sunkenlands",
+  "edition": "",
+  "workshopId": "3618235015",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/encirpit.webp",
+  "file": "maps/files/encirpit.shmap",
+  "fileSize": 1069836,
+  "briefing": "NO Big Towers, Conscripts, Crossbowmen, Slaves, Barricades\nWeapon caches in sides give 2 swords, in the middle gives 3 swords per minute\n50 Trees\n20 Crossbowmen",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true,
+  "rr": {
+   "gold": [
+    500,
+    3750
+   ],
+   "goods": [
+    "low",
+    "high"
+   ],
+   "pt": [
+    1,
+    5,
+    10
+   ],
+   "trade": [
+    "no_res_buy",
+    "no_food_buy",
+    "no_weap_buy",
+    "all"
+   ]
+  },
+  "rules": "Steam page: Gold min 500 / max 3.75k · Goods min low / max high · Peace 1 / 5 / 10 · Trade: no resources buy, no food buy, no weapons buy, or all"
+ },
+ {
+  "id": "supremacy",
+  "name": "Supremacy",
+  "edition": "",
+  "workshopId": "3461426643",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/supremacy.webp",
+  "file": "maps/files/supremacy.shmap",
+  "fileSize": 1361726,
+  "briefing": "NO Conscripts, Slaves, Burning Carts\n10 Crossbows and 10 armor at the start\n30 Trees\nWeapon caches give 2 swords per 90 seconds",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "swamp-of-blood-red-veins",
+  "name": "Swamp of Blood-Red Veins",
+  "edition": "",
+  "workshopId": "",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/swamp-of-blood-red-veins.webp",
+  "file": "maps/files/swamp-of-blood-red-veins.shmap",
+  "fileSize": 2606541,
+  "briefing": "",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "tales-of-the-dervishes",
+  "name": "Tales of the Dervishes",
+  "edition": "",
+  "workshopId": "",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/tales-of-the-dervishes.webp",
+  "file": "maps/files/tales-of-the-dervishes.shmap",
+  "fileSize": 3815547,
+  "briefing": "Rescue your troops from the attacker and then defend your ground at the front wall. Protect the city by using the special rushing abitlity of your Whirling Dervishes as often as you can.\n\nmade by bartelbi",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": false,
+  "pt": null,
+  "current": false
+ },
+ {
+  "id": "the-blacksmith-2024",
+  "name": "The Blacksmith",
+  "edition": "2024",
+  "workshopId": "3278129155",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-blacksmith-2024.webp",
+  "file": "maps/files/the-blacksmith-2024.shmap",
+  "fileSize": 499363,
+  "briefing": "NO: crossbow\nStarting goods: 2500, low res, low food, no weapons, 10 houses\nPeace: 15\nintended difficulty level: 2",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "low",
+   "food": "low",
+   "weap": "none",
+   "pt": 15,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 15,
+  "current": false
+ },
+ {
+  "id": "the-colosseum-2023",
+  "name": "The Colosseum",
+  "edition": "2023",
+  "workshopId": "3092086125",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-colosseum-2023.webp",
+  "file": "maps/files/the-colosseum-2023.shmap",
+  "fileSize": 1352110,
+  "briefing": "NO Burning Carts, Big towers, Conscripts\nThere are 50 trees in the bases",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "vhigh",
+   "food": "vhigh",
+   "weap": "vhigh",
+   "pt": 0,
+   "notes": "No burning cart, no trebuchets, no buy. Building limit 100.",
+   "source": "2023"
+  },
+  "active": false,
+  "pt": 0,
+  "current": false
+ },
+ {
+  "id": "the-colosseum-2024",
+  "name": "The Colosseum",
+  "edition": "2024",
+  "workshopId": "3276652369",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-colosseum-2024.webp",
+  "file": "maps/files/the-colosseum-2024.shmap",
+  "fileSize": 612130,
+  "briefing": "NO: buying / cata vs troops / Fire carts\nStarting goods: 1000 gold, very high goods, 5 houses \nPeace: 0\nintended difficulty: 4",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "vhigh",
+   "food": "vhigh",
+   "weap": "vhigh",
+   "pt": 0,
+   "notes": "All on. No buy.",
+   "source": "2025"
+  },
+  "active": false,
+  "pt": 0,
+  "current": false
+ },
+ {
+  "id": "the-colosseum",
+  "name": "The Colosseum",
+  "edition": "",
+  "workshopId": "3612791439",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-colosseum.webp",
+  "file": "maps/files/the-colosseum.shmap",
+  "fileSize": 1391590,
+  "briefing": "NO Burning Carts, Big towers, Conscripts, Slaves\n45 Trees\n20 armor and 20 crossbows at the start",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "pt": null,
+  "active": true,
+  "current": true,
+  "rr": {
+   "gold": [
+    0,
+    1000
+   ],
+   "goods": [
+    "low",
+    "high"
+   ],
+   "pt": [
+    1,
+    5
+   ],
+   "trade": [
+    "no_res_buy",
+    "no_food_buy",
+    "no_weap_buy",
+    "all"
+   ]
+  },
+  "rules": "Steam page: Gold 0 - 1k · Goods min low / max high · Peace 1 / 5 · Trade: no resources buy, no food buy, no weapons buy, or all · Original map by Letonetma"
+ },
+ {
+  "id": "the-court-2024",
+  "name": "The Court",
+  "edition": "2024",
+  "workshopId": "3278118268",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-court-2024.webp",
+  "file": "maps/files/the-court-2024.shmap",
+  "fileSize": 551192,
+  "briefing": "NO: buying weapons / fire (don't block fire in game)\nStarting goods: 2500 gold, high res, low food, very high weapons, 15 houses\nPeace: 5\nintended difficulty level: 4",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "high",
+   "food": "low",
+   "weap": "vhigh",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "the-great-bay",
+  "name": "The Great Bay",
+  "edition": "",
+  "workshopId": "3844757506",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-great-bay.webp",
+  "file": "maps/files/the-great-bay.shmap",
+  "fileSize": 538230,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, horse archer \nSupply caches give 20 stone,15 maces, 500 gold every 30s / Supply caches in villages give 1 armorer per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "the-last-stand",
+  "name": "The Last Stand",
+  "edition": "",
+  "workshopId": "3847588576",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-last-stand.webp",
+  "file": "maps/files/the-last-stand.shmap",
+  "fileSize": 611230,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes \nSupply caches give 50 stone,8 armorer, 12 maces, 450 gold every 30s / Supply caches in the middle flower gives 1 mace every 90s, supply caches in the sided 2 flowers gives 1 armorer every 120s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "the-lion-s-den",
+  "name": "The Lion's Den",
+  "edition": "",
+  "workshopId": "3612322021",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-lion-s-den.webp",
+  "file": "maps/files/the-lion-s-den.shmap",
+  "fileSize": 1166040,
+  "briefing": "NO Big Towers, Conscripts, Slaves, Barricades, Pikemen, Burning Carts\n45 Trees\n20 Crossbowmen\nResources caches give 8 iron",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "the-pilgrims-way",
+  "name": "The Pilgrims' Way",
+  "edition": "",
+  "workshopId": "3844969705",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-pilgrims-way.webp",
+  "file": "maps/files/the-pilgrims-way.shmap",
+  "fileSize": 444699,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, xbows, pikes, horsearcher \nSupply caches give 30 stone, 8 swords, 8 maces, 150 gold every 30s / Supply caches in the way gives 1 mace per minute / supply caches out the way give 2 swords per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "the-river",
+  "name": "The River",
+  "edition": "",
+  "workshopId": "3639442905",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-river.webp",
+  "file": "maps/files/the-river.shmap",
+  "fileSize": 1140742,
+  "briefing": "NO Horse Archers, Fire Carts, Conscripts, Slaves\n12 Trees in each base\nWeapon caches give 2 crossbows per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ },
+ {
+  "id": "the-seven-kingdoms-2024",
+  "name": "The Seven Kingdoms",
+  "edition": "2024",
+  "workshopId": "3308518807",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-seven-kingdoms-2024.webp",
+  "file": "maps/files/the-seven-kingdoms-2024.shmap",
+  "fileSize": 591611,
+  "briefing": "NO: wood cutters / walls / buying weapons / fire  (don't block fire in game / Balista vs buildings is not allowed)\nStarting goods 1500 gold, high res, high food, very high weapons, 10 houses \nPeace: 5\nintended difficulty: 4",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1500,
+   "res": "high",
+   "food": "high",
+   "weap": "vhigh",
+   "pt": 5,
+   "source": "map file"
+  },
+  "active": true,
+  "pt": 5,
+  "current": true
+ },
+ {
+  "id": "the-sovereign",
+  "name": "The Sovereign",
+  "edition": "",
+  "workshopId": "3631006395",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/the-sovereign.webp",
+  "file": "maps/files/the-sovereign.shmap",
+  "fileSize": 932529,
+  "briefing": "NO Conscripts, Slaves, Big Towers\n20 Crossbowmen\n45 trees \nApple villages give 45 apple, Dairy gives 30 cheese, Meat gives 35 meat per minute\nResource cache gives 8 iron per minute\nWeapon cache gives 2 swords per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "pt": null,
+  "active": true,
+  "current": true
+ },
+ {
+  "id": "the-trench",
+  "name": "The Trench",
+  "edition": "",
+  "workshopId": "3849717608",
+  "category": "hybrid",
+  "players": "1v1",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
+  "thumb": "maps/thumbs/the-trench.webp",
+  "file": "maps/files/the-trench.shmap",
+  "fileSize": 572623,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity, 16 houses, 20 pots \nNO buildings except pots, no towers or traps or wall, Barricades, Slaves, Conscripts, pikes \nSupply caches give 100 wood, 15 stone, 5 armorer, 5 maces  every 30s / Supply caches close to players gives 10 wood every 15s / supply cashes in middle gives 1 xbow every 60s",
+  "current": true
+ },
+ {
+  "id": "twilight-canyon-2024",
+  "name": "Twilight Canyon",
+  "edition": "2024",
+  "workshopId": "3475970531",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/twilight-canyon-2024.webp",
+  "file": "maps/files/twilight-canyon-2024.shmap",
+  "fileSize": 661216,
+  "briefing": "NO: selling food / pikes ws / cons / slaves / church / inn / fire carts / wood cutters / farms / mantlets / balista \nStarting goods: 1000, no res, no weapons, endless food / +80 / stock in base give 5 swords and 10 spears, 30 iron and 150 stone / stocks in sides give 4 swords and 2 maces / stocks around middle give 80 gold / stock in middle give 60 gold every 15s\nPeace: 5",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "none",
+   "food": null,
+   "weap": "none",
+   "pt": 5,
+   "notes": "",
+   "source": "map file"
+  },
+  "active": false,
+  "pt": 5,
+  "current": false
+ },
+ {
+  "id": "wasteland",
+  "name": "Wasteland",
+  "edition": "",
+  "workshopId": "3632124727",
+  "category": "random",
+  "players": "1v1",
+  "thumb": "maps/thumbs/wasteland.webp",
+  "file": "maps/files/wasteland.shmap",
+  "fileSize": 492466,
+  "briefing": "NO Horse Archers, Conscripts, Slaves, Burning Carts\nVillages deliver the first 20 flour at minute 8\nGold cache gives 25 gold per minute",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": null,
+  "active": true,
+  "pt": null,
+  "current": true
+ }
+]
