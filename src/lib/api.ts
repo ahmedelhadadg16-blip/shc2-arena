@@ -51,6 +51,17 @@ export const auth = {
   },
 };
 
+/** Which login buttons to show: only the providers switched on in Supabase (Authentication → Providers). Steam is our own function. */
+let providers: Promise<Record<string, boolean>> | null = null;
+export function loginProviders(): Promise<Record<string, boolean>> {
+  if (!ONLINE) return Promise.resolve({ email: true });
+  providers ??= fetch(`${URL_}/auth/v1/settings`, { headers: { apikey: KEY! } })
+    .then((r) => r.json())
+    .then((j) => (j?.external ?? { email: true }) as Record<string, boolean>)
+    .catch(() => { providers = null; return { email: true }; });
+  return providers;
+}
+
 /* ---------------- requests ---------------- */
 
 export class CallError extends Error {}
@@ -88,6 +99,28 @@ export async function call<T = any>(op: string, payload: Record<string, unknown>
 }
 
 export function invalidate(key?: string) { if (key) contentCache.delete(key); else contentCache.clear(); }
+
+/* ---------------- server clock ---------------- */
+
+// Turn timers count from the server's clock. A player whose PC clock is wrong would otherwise see a different
+// countdown than his opponent, so we measure the difference once from the database's Date header.
+let clockOffset = 0;
+let clockSync: Promise<void> | null = null;
+export const serverNow = () => Date.now() + clockOffset;
+export function syncClock(): Promise<void> {
+  if (!ONLINE) return Promise.resolve();
+  clockSync ??= (async () => {
+    try {
+      const t0 = Date.now();
+      const r = await fetch(`${URL_}/rest/v1/content?select=key&key=eq.site`, { headers: { apikey: KEY!, Authorization: `Bearer ${KEY}` }, cache: 'no-store' });
+      const t1 = Date.now();
+      const d = Date.parse(r.headers.get('date') ?? '');
+      // the header has whole seconds only, so small differences are ignored
+      if (!isNaN(d) && t1 - t0 < 4000) { const off = d + 500 - (t0 + t1) / 2; clockOffset = Math.abs(off) > 1500 ? off : 0; }
+    } catch { clockSync = null; }
+  })();
+  return clockSync;
+}
 
 /** Live updates for a draft ('d:<id>'), tournament ('t:<id>') or 'content'. */
 export function subscribe(channel: string, cb: () => void): () => void {

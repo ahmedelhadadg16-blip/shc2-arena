@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import type { HostSettings, MapSet, Preset } from '../engine/types';
-import { poolNeeds } from '../engine/draft';
+import { poolNeeds, requiredPool, validatePreset } from '../engine/draft';
 import { call } from '../lib/api';
 import { useContent, Err, MapTile, MapPicker, useCopy, CatChip } from '../ui/kit';
 import PresetEditor, { stepsText } from '../ui/PresetEditor';
+import RecentDrafts from '../ui/RecentDrafts';
 
 export function rememberLinks(id: string, tokens: { 1?: string; 2?: string }) {
   try { const all = JSON.parse(localStorage.getItem('shc2arena:links') || '{}'); all[id] = { ...(all[id] ?? {}), ...tokens }; localStorage.setItem('shc2arena:links', JSON.stringify(all)); } catch { /* ignore */ }
@@ -61,12 +62,14 @@ export default function DraftNew() {
   useEffect(() => { if (qs.get('set')) loadSet(qs.get('set')!); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
 
   const need = poolNeeds(preset);
+  const required = requiredPool(preset); // the same check the server makes
   const swap220 = useMemo(() => {
     const fromPool = [...pool, ...rrPool].filter((id) => map(id)?.category === '220');
     return fromPool.length ? fromPool : maps.filter((m) => m.category === '220' && m.active).map((m) => m.id);
   }, [pool, rrPool, maps, map]);
   const problems: string[] = [];
-  if (pool.length < need.picks + need.bans) problems.push(`This preset needs at least ${need.min} maps; the pool has ${pool.length}.`);
+  if (pool.length < required) problems.push(`${preset.name} needs at least ${required} maps in the pool for Bo${preset.bestOf}; it has ${pool.length}.`);
+  if (validatePreset(preset).length) problems.push(...validatePreset(preset));
   if (preset.decider === 'map_rule' && !rrPool.length) problems.push('Game 1 uses the map-rule randomizer: load its pool (a set code with a randomizer pool, or a second code).');
 
   const create = async () => {
@@ -95,6 +98,7 @@ export default function DraftNew() {
   return (
     <>
       <h1>New draft</h1>
+      <div style={{ marginBottom: 20 }}><RecentDrafts title="Continue a draft" /></div>
       <div className="grid2" style={{ alignItems: 'start' }}>
         <section className="panel stack">
           <h3>Players</h3>
@@ -131,7 +135,7 @@ export default function DraftNew() {
 
       <section className="panel stack" style={{ marginTop: 20 }}>
         <div className="spread">
-          <h3 style={{ margin: 0 }}>Map pool · {pool.length} maps <span className="muted small">(needs {need.min})</span></h3>
+          <h3 style={{ margin: 0 }}>Map pool · {pool.length} maps <span className="muted small">(needs {required}{required !== need.min ? ` — ${need.bans} bans + ${required - need.bans} to play` : ''})</span></h3>
           <div className="row">
             <form className="row" onSubmit={(e) => { e.preventDefault(); loadSet(code); }}>
               <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Set code" style={{ width: 150 }} aria-label="Set code" />

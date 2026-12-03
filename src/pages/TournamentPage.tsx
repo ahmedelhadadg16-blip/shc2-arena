@@ -18,11 +18,12 @@ const roundName = (m: Match, maxRound: number) => {
   return `Round ${m.round}`;
 };
 
-function MatchCard({ t, m, onOpen }: { t: Tournament; m: Match; onOpen: (m: Match) => void }) {
+function MatchCard({ t, m, onOpen, me }: { t: Tournament; m: Match; onOpen: (m: Match) => void; me?: string | null }) {
   const nm = (id?: string | null) => T.sideName(t, id);
   const w = m.winner;
+  const mine = !!me && (m.a === me || m.b === me);
   return (
-    <div className="mcard" onClick={() => onOpen(m)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onOpen(m)}>
+    <div className={'mcard' + (mine ? ' mine' : '')} onClick={() => onOpen(m)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onOpen(m)} aria-label={`${nm(m.a)} vs ${nm(m.b)}${mine ? ' (your match)' : ''}`}>
       <div className={'p' + (w === 'a' ? ' w' : '') + (m.a ? '' : ' tbd')}><span>{m.sidesSet && <span className="chip p1" style={{ marginRight: 6, padding: '0 6px' }}>P1</span>}{nm(m.a)}</span><span className="num">{m.status === 'done' || m.status === 'live' ? m.scoreA : ''}</span></div>
       <div className={'p' + (w === 'b' ? ' w' : '') + (m.b ? '' : ' tbd')}><span>{m.sidesSet && <span className="chip p2" style={{ marginRight: 6, padding: '0 6px' }}>P2</span>}{nm(m.b)}</span><span className="num">{m.status === 'done' || m.status === 'live' ? m.scoreB : ''}</span></div>
       <div className="st">{m.status === 'bye' ? (m.note ?? 'Bye') : m.status === 'done' ? (m.forfeit ? 'Forfeit' : 'Finished') : m.status === 'live' ? 'Playing' : m.status === 'ready' ? `Ready · Bo${m.bestOf}` : 'Waiting'}{m.host?.mode === 'swap' ? ' · host swap' : ''}</div>
@@ -30,7 +31,7 @@ function MatchCard({ t, m, onOpen }: { t: Tournament; m: Match; onOpen: (m: Matc
   );
 }
 
-function Bracket({ t, stage, onOpen }: { t: Tournament; stage: Stage; onOpen: (m: Match) => void }) {
+function Bracket({ t, stage, onOpen, me }: { t: Tournament; stage: Stage; onOpen: (m: Match) => void; me?: string | null }) {
   const ms = t.matches.filter((m) => m.stage === stage.id);
   const maxW = Math.max(0, ...ms.filter((m) => m.bracket === 'W').map((m) => m.round));
   const col = (b: Match['bracket'], r: number) => ms.filter((m) => m.bracket === b && m.round === r).sort((a, c) => a.order - c.order);
@@ -42,10 +43,10 @@ function Bracket({ t, stage, onOpen }: { t: Tournament; stage: Stage; onOpen: (m
     <div className="stack">
       {maxL > 0 && <h3>Upper bracket</h3>}
       <div className="bracket">
-        {wCols.map((c, i) => <div className="col" key={i}><h4>{roundName(c[0], maxW)}</h4>{c.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={onOpen} />)}</div>)}
-        {finals.length > 0 && <div className="col"><h4>Finals</h4>{finals.map((m) => <div key={m.id}><div className="muted small">{roundName(m, maxW)}</div><MatchCard t={t} m={m} onOpen={onOpen} /></div>)}</div>}
+        {wCols.map((c, i) => <div className="col" key={i}><h4>{roundName(c[0], maxW)}</h4>{c.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={onOpen} me={me} />)}</div>)}
+        {finals.length > 0 && <div className="col"><h4>Finals</h4>{finals.map((m) => <div key={m.id}><div className="muted small">{roundName(m, maxW)}</div><MatchCard t={t} m={m} onOpen={onOpen} me={me} /></div>)}</div>}
       </div>
-      {maxL > 0 && <><h3>Lower bracket</h3><div className="bracket">{lCols.map((c, i) => <div className="col" key={i}><h4>Lower round {i + 1}</h4>{c.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={onOpen} />)}</div>)}</div></>}
+      {maxL > 0 && <><h3>Lower bracket</h3><div className="bracket">{lCols.map((c, i) => <div className="col" key={i}><h4>Lower round {i + 1}</h4>{c.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={onOpen} me={me} />)}</div>)}</div></>}
     </div>
   );
 }
@@ -333,12 +334,16 @@ export default function TournamentPage() {
   const save = useCallback(async (x: Tournament) => { setT(await call<Tournament>('tournament.save', { t: x })); }, []);
   const canOrganize = !!t && (isAdmin(user) || t.ownerId === user?.id);
   const liveMatch = useMemo(() => (open && t ? t.matches.find((m) => m.id === open.id) ?? null : null), [open, t]);
+  const { site } = useContent();
+  useEffect(() => { if (t?.name) document.title = `${t.name} · ${site.name}`; }, [t?.name, site.name]);
 
   if (err && !t) return <div className="panel"><h2>Tournament not found</h2><Err e={err} /></div>;
   if (!t) return <p className="muted">Loading…</p>;
   const stage = t.stages[t.stages.length - 1];
   const isElim = (s: Stage) => s.format === 'single_elim' || s.format === 'double_elim';
   const registered = !!user && t.entrants.some((e) => e.profileId === user.id);
+  const myEntrant = user ? t.entrants.find((e) => e.profileId === user.id)?.id ?? null : null;
+  const myOpen = myEntrant ? t.matches.filter((m) => (m.a === myEntrant || m.b === myEntrant) && (m.status === 'ready' || m.status === 'live')) : [];
 
   const nextSwiss = () => { const x: Tournament = JSON.parse(JSON.stringify(t)); x.matches.push(...T.genSwissRound(x, stage, rngFrom())); save(x); };
   const toPlayoffs = () => {
@@ -377,6 +382,13 @@ export default function TournamentPage() {
 
       {tab === 'overview' && (
         <div className="stack">
+          {myOpen.length > 0 && (
+            <section className="panel stack your-matches">
+              <h3>Your {myOpen.length === 1 ? 'match' : 'matches'} to play</h3>
+              <div className="tiles mgrid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>{myOpen.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={setOpen} me={myEntrant} />)}</div>
+              <p className="muted small">Open a match to start its draft. Your opponent gets his own link from the same page.</p>
+            </section>
+          )}
           {t.description && <p>{t.description}</p>}
           {t.placements?.length ? (
             <section className="panel"><h3>Final standings</h3><ol>{t.placements.slice().sort((a, b) => a.place - b.place).map((p) => <li key={p.entrantId} value={p.place}>{T.sideName(t, p.entrantId)}</li>)}</ol></section>
@@ -399,13 +411,13 @@ export default function TournamentPage() {
           {t.stages.map((s) => (
             <section key={s.id} className="stack">
               {t.stages.length > 1 && <h2>{s.name}</h2>}
-              {isElim(s) ? <Bracket t={t} stage={s} onOpen={setOpen} /> : (
+              {isElim(s) ? <Bracket t={t} stage={s} onOpen={setOpen} me={myEntrant} /> : (
                 Array.from(new Set(t.matches.filter((m) => m.stage === s.id).map((m) => (m.group ?? 0) * 1000 + m.round))).sort((a, b) => a - b).map((k) => {
                   const ms = t.matches.filter((m) => m.stage === s.id && (m.group ?? 0) * 1000 + m.round === k);
                   return (
                     <div key={k}>
                       <h4 className="muted" style={{ margin: '8px 0' }}>{s.format === 'groups' ? `Group ${String.fromCharCode(65 + (ms[0].group ?? 0))} · ` : ''}{ms[0].bracket === 'PO' ? 'Tie-break playoff' : `Round ${ms[0].round}`}</h4>
-                      <div className="tiles" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>{ms.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={setOpen} />)}</div>
+                      <div className="tiles mgrid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>{ms.map((m) => <MatchCard key={m.id} t={t} m={m} onOpen={setOpen} me={myEntrant} />)}</div>
                     </div>
                   );
                 })

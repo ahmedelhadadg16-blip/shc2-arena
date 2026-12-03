@@ -1,14 +1,30 @@
 import { Link } from 'react-router-dom';
+import type { MapDef } from '../engine/types';
 import { useContent, useAsync, MapThumb } from '../ui/kit';
 import { call } from '../lib/api';
+import RecentDrafts from '../ui/RecentDrafts';
+
+/** 9 maps in rotation for the hero picture: a different mix every day, every map type shown. */
+function showcaseMaps(maps: MapDef[]): MapDef[] {
+  const day = Math.floor(Date.now() / 864e5);
+  const h = (s: string) => { let x = day; for (const c of s) x = (Math.imul(x, 31) + c.charCodeAt(0)) | 0; return x; };
+  const pool = maps.filter((m) => m.thumb && m.active && m.category !== 'unsorted').sort((a, b) => h(a.id) - h(b.id));
+  const byCat = new Map<string, MapDef[]>();
+  for (const m of pool) byCat.set(m.category, [...(byCat.get(m.category) ?? []), m]);
+  const out: MapDef[] = [];
+  while (out.length < 9 && out.length < pool.length) for (const list of byCat.values()) { const m = list.shift(); if (m && out.length < 9) out.push(m); }
+  return out;
+}
 
 export default function Home() {
   const { site, maps } = useContent();
   const tours = useAsync(() => call<any[]>('tournament.list'), []);
-  const showcase = maps.filter((m) => m.thumb && m.category !== 'unsorted').slice(0, 9);
+  const showcase = showcaseMaps(maps);
   const live = (tours.data ?? []).filter((t) => t.status !== 'finished').slice(0, 5);
+  const inRotation = maps.filter((m) => m.active).length;
   return (
     <>
+      <RecentDrafts onlyOpen title="Continue your draft" limit={3} />
       <section className="hero">
         <div>
           <h1>Fair maps for every Crusader 2 duel</h1>
@@ -18,11 +34,11 @@ export default function Home() {
             <Link className="btn big" to="/tournaments">Tournaments</Link>
           </div>
         </div>
-        <div className="tiles" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }} aria-hidden="true">
+        <div className="tiles showcase" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
           {showcase.map((m, i) => (
-            <div key={m.id} className="tile" style={{ transform: `rotate(${[-2, 1, -1, 2, 0, -2, 1, 2, -1][i]}deg)` }}>
+            <Link key={m.id} to={`/maps?map=${encodeURIComponent(m.id)}`} className="tile" style={{ transform: `rotate(${[-2, 1, -1, 2, 0, -2, 1, 2, -1][i]}deg)` }} title={m.name} aria-label={`${m.name} — map details`}>
               <MapThumb m={m} />
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -31,7 +47,7 @@ export default function Home() {
       <div className="flow" style={{ marginBottom: 36 }}>
         <Link to="/set"><span className="n">Step 1</span><b>Roll the maps</b><span className="muted">Pick map types and limits — the site draws the set, decides Player 1 and 2, and gives you a code.</span></Link>
         <Link to="/draft/new"><span className="n">Step 2</span><b>Draft them</b><span className="muted">Paste the code, choose a preset and send the other player his link. Bans and picks happen live.</span></Link>
-        <Link to="/randomizer"><span className="n">Step 3</span><b>Play the series</b><span className="muted">Game 1 is the map left (or a map-rule roll). After each game the loser chooses; both confirm the result.</span></Link>
+        <Link to="/rules"><span className="n">Step 3</span><b>Play the series</b><span className="muted">Game 1 is the map left (or a map-rule roll). After each game the loser chooses; both confirm the result.</span></Link>
       </div>
 
       <div className="grid2">
@@ -45,7 +61,7 @@ export default function Home() {
         </section>
         <section className="panel">
           <h3>Map pool</h3>
-          <p className="muted">{maps.length} maps with their rules, photos, downloads and Steam links.</p>
+          <p className="muted">{inRotation} maps in rotation, each with its rules, photos, download and Steam link.</p>
           <Link className="btn" to="/maps">Browse maps</Link> <Link className="btn ghost" to="/rules">Read the rules</Link>
         </section>
       </div>

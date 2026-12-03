@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import type { DraftState, Game, Side } from '../engine/types';
 import { currentGame, currentStep, draftedMaps, remaining, score, unplayedDrafted, waitingFor } from '../engine/draft';
-import { call, subscribe } from '../lib/api';
+import { call, serverNow, subscribe, syncClock } from '../lib/api';
+import { askNotify, canNotify, chime, getPrefs, notify, savePrefs, unlockAudio, type Prefs } from '../lib/alerts';
+import { rememberDraft } from '../lib/recent';
 import { useContent, Err, MapTile, MapThumb, useCopy, lvl, tradeName, Modal } from '../ui/kit';
 import { LinksBox, myLinks } from './DraftNew';
 
@@ -15,8 +17,33 @@ export function useDraft(id: string, token?: string | null) {
   const load = useCallback(async () => {
     try { setView(await call<View>('draft.get', { id, token })); setErr(null); } catch (e) { setErr(e); }
   }, [id, token]);
-  useEffect(() => { load(); const off = subscribe('d:' + id, load); const iv = setInterval(load, 15000); return () => { off(); clearInterval(iv); }; }, [id, load]);
+  useEffect(() => {
+    syncClock();
+    load();
+    const off = subscribe('d:' + id, load);
+    const iv = setInterval(load, 15000);
+    // coming back to the tab (e.g. from the game): fetch at once instead of waiting for the next poll
+    const vis = () => { if (!document.hidden) load(); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { off(); clearInterval(iv); document.removeEventListener('visibilitychange', vis); };
+  }, [id, load]);
   return { view, setView, err, load };
+}
+
+/** What this player has to do right now (null = nothing). */
+export function needsMe(s: DraftState, side: Side | 0): { key: string; label: string } | null {
+  if (!side) return null;
+  if (s.status === 'drafting' && waitingFor(s).includes(side)) {
+    const st = currentStep(s)!;
+    return { key: `step${s.stepIndex}`, label: st.kind === 'ban' ? 'Your turn to ban' : 'Your turn to pick' };
+  }
+  if (s.status !== 'series') return null;
+  const g = currentGame(s);
+  if (!g) return null;
+  if (!g.mapId && g.chooser === side) return { key: `map${g.n}`, label: `Choose the map for game ${g.n}` };
+  if (g.mapId && !g.positions && g.positionChooser === side) return { key: `pos${g.n}`, label: `Choose your position for game ${g.n}` };
+  if (g.report && !g.disputed && !g.result && g.report.by !== side) return { key: `confirm${g.n}`, label: `Confirm the result of game ${g.n}` };
+  return null;
 }
 
 /** Animated "the site is choosing" highlight that lands on the chosen map. */
@@ -47,7 +74,7 @@ function useReveal(state: DraftState | undefined) {
   return { hl, hide };
 }
 
-export function Board({ s, side, onPick, hl, hide, compact }: { s: DraftState; side: Side | 0; onPick?: (id: string) => void; hl?: string | null; hide?: string | null; compact?: boolean }) {
+export function Board({ s, side, onPick, hl, hide, compact, sel }: { s: DraftState; side: Side | 0; onPick?: (id: string) => void; hl?: string | null; hide?: string | null; compact?: boolean; sel?: string | null }) {
   const { map } = useContent();
   const step = currentStep(s);
   const myTurn = !!side && waitingFor(s).includes(side as Side);
@@ -69,6 +96,9 @@ export function Board({ s, side, onPick, hl, hide, compact }: { s: DraftState; s
         if (hl === id) cls += ' hl';
         if (mine) cls += ' chosen-me';
         const can = myTurn && rem.has(id) && !mine && !!onPick;
+        const selected = can && sel === id;
+        if (can) cls += ` can can-${step?.kind}`;
+        if (selected) cls += ` sel sel-${step?.kind}`;
         const who = (x: Side | 0) => (x === 0 ? 'Site' : s.names[x as Side]);
         return (
           <MapTile key={id} m={m} className={cls} onClick={can ? () => onPick!(id) : undefined} title={can ? `${step?.kind === 'ban' ? 'Ban' : 'Pick'} ${m?.name}` : undefined}>
@@ -76,6 +106,7 @@ export function Board({ s, side, onPick, hl, hide, compact }: { s: DraftState; s
             {pickA && <span className={`ribbon s${pickA.side}`}>{pickA.auto === 'system' ? 'Added by the site' : `Picked by ${who(pickA.side)}`}</span>}
             {isG1 && <span className="ribbon s0">Game 1 · drawn by the site</span>}
             {mine && <span className="ribbon s0">Your choice (hidden)</span>}
+            {selected && <span className={`ribbon sel-${step?.kind}`}>{step?.kind === 'ban' ? 'Ban this?' : 'Pick this?'} Click again</span>}
           </MapTile>
         );
       })}
@@ -104,7 +135,7 @@ function SidePanel({ s, x }: { s: DraftState; x: Side }) {
   );
 }
 
-function Steps({ s }: { s: DraftState }) {
+export function Steps({ s }: { s: DraftState }) {
   const lab: Record<number, string> = { 0: 'Site', 1: 'P1', 2: 'P2', 3: 'Both' };
   return (
     <div className="steps" aria-label="Draft order">
@@ -118,21 +149,27 @@ function Steps({ s }: { s: DraftState }) {
   );
 }
 
-function TurnBanner({ s, side, onTimeout }: { s: DraftState; side: Side | 0; onTimeout: () => void }) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => { const iv = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(iv); }, []);
+export function TurnBanner({ s, side, onTimeout }: { s: DraftState; side: Side | 0; onTimeout?: () => void }) {
+  const [now, setNow] = useState(serverNow);
+  useEffect(() => { const iv = setInterval(() => setNow(serverNow()), 250); return () => clearInterval(iv); }, []);
   const step = currentStep(s);
   const w = waitingFor(s);
   const fired = useRef<string>('');
+  const ticked = useRef<string>('');
   const total = s.preset.turnSeconds * 1000;
   const left = total && s.turnStartedAt ? s.turnStartedAt + total - now : 0;
+  const mine = !!side && w.includes(side as Side);
   useEffect(() => {
-    if (!total || left > -2000) return;
+    if (!total || !onTimeout || left > -2000) return;
     const key = `${s.stepIndex}:${Math.floor(-left / 4000)}`;
     if (fired.current !== key) { fired.current = key; onTimeout(); }
   }, [left, total, s.stepIndex, onTimeout]);
+  useEffect(() => { // one soft tick when 10 seconds are left on your own turn
+    if (!mine || !total || left > 10000 || left < 8000) return;
+    const key = String(s.stepIndex);
+    if (ticked.current !== key) { ticked.current = key; chime('tick'); }
+  }, [mine, left, total, s.stepIndex]);
   if (!step) return null;
-  const mine = !!side && w.includes(side as Side);
   const who = step.side === 3 ? 'Both players' : step.side === 0 ? 'The site' : s.names[step.side as Side];
   const verb = step.kind === 'ban' ? 'ban' : 'pick';
   return (
@@ -251,17 +288,25 @@ export default function DraftRoom() {
   const [qs] = useSearchParams();
   const nav = useNavigate();
   const copy = useCopy();
-  const { map } = useContent();
+  const { map, site } = useContent();
   const token = qs.get('t');
   const { view, setView, err, load } = useDraft(id, token);
   const [actErr, setActErr] = useState<unknown>(null);
   const [name, setName] = useState('');
   const { hl, hide } = useReveal(view?.state);
   const joinedOnce = useRef(false);
+  const [prefs, setPrefs] = useState<Prefs>(getPrefs);
+  const [selRaw, setSelRaw] = useState<{ id: string; step: number } | null>(null);
+  const lastNeed = useRef<string | null | undefined>(undefined);
 
   const act = useCallback(async (op: string, p: Record<string, unknown> = {}) => {
     setActErr(null);
-    try { const st = await call<DraftState>(op, { id, token, ...p }); setView((v) => (v ? { ...v, state: st } : v)); } catch (e) { setActErr(e); load(); }
+    try { const st = await call<DraftState>(op, { id, token, ...p }); setView((v) => (v ? { ...v, state: st } : v)); }
+    catch (e) {
+      // every open page asks the server to time a turn out; only the first one counts — the rest are not errors
+      if (op !== 'draft.timeout') setActErr(e);
+      load();
+    }
   }, [id, token, setView, load]);
 
   useEffect(() => {
@@ -269,12 +314,45 @@ export default function DraftRoom() {
     if (!view.state.joined[view.side as Side]) { joinedOnce.current = true; act('draft.join'); }
   }, [view, act]);
 
+  // remember this draft in this browser ("Your drafts"), with the player's own link
+  const st0 = view?.state;
+  useEffect(() => { if (st0) rememberDraft(st0, view!.side, token); }, [st0?.id, st0?.status, st0?.names[1], st0?.names[2], view?.side, token]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // sound + notification + tab title when it becomes this player's turn
+  const need = view ? needsMe(view.state, view.side) : null;
+  useEffect(() => {
+    if (!view) return;
+    const key = need?.key ?? null;
+    if (lastNeed.current !== undefined && key && key !== lastNeed.current) {
+      chime('turn');
+      notify(need!.label, `${view.state.names[1]} vs ${view.state.names[2]} — SHC2 Arena`);
+    }
+    lastNeed.current = key;
+    document.title = need ? `● ${need.label} · ${site.name}` : `${view.state.names[1]} vs ${view.state.names[2]} · ${site.name}`;
+  }, [need?.key, view, site.name]); // eslint-disable-line react-hooks/exhaustive-deps
+  // (the next page sets its own title — see Shell in App.tsx)
+
+  const sel = selRaw && view?.state.status === 'drafting' && selRaw.step === view.state.stepIndex ? selRaw.id : null;
+  useEffect(() => {
+    if (!sel) return;
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelRaw(null); };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, [sel]);
+
   if (err && !view) return <div className="panel"><h2>Draft not found</h2><Err e={err} /><Link to="/draft/new">Start a new draft</Link></div>;
   if (!view) return <p className="muted">Loading the draft…</p>;
   const { state: s, side, organizer } = view;
   const sc = score(s);
   const links = myLinks(id);
   const g = currentGame(s);
+  const step = currentStep(s);
+
+  const choose = (mapId: string) => {
+    if (!prefs.confirm || sel === mapId) { setSelRaw(null); act('draft.act', { mapId }); return; }
+    setSelRaw({ id: mapId, step: s.stepIndex });
+  };
+  const setPref = (p: Partial<Prefs>) => setPrefs(savePrefs(p));
 
   const summary = () => {
     const lines = [`${s.names[1]} ${sc[1]}–${sc[2]} ${s.names[2]} (Bo${s.preset.bestOf})`];
@@ -283,7 +361,7 @@ export default function DraftRoom() {
   };
 
   return (
-    <>
+    <div onPointerDown={unlockAudio}>
       <div className="spread" style={{ marginBottom: 14 }}>
         <div>
           <h1 style={{ marginBottom: 2 }}><span style={{ color: 'var(--p1)' }}>{s.names[1]}</span> <span className="muted">vs</span> <span style={{ color: 'var(--p2)' }}>{s.names[2]}</span></h1>
@@ -291,6 +369,14 @@ export default function DraftRoom() {
         </div>
         {s.status !== 'lobby' && s.status !== 'drafting' && <div className="score">{sc[1]} – {sc[2]}</div>}
       </div>
+
+      {!!side && s.status !== 'done' && s.status !== 'stopped' && (
+        <div className="prefs" aria-label="Your settings for this page">
+          <label className="check small"><input type="checkbox" checked={prefs.sound} onChange={(e) => { setPref({ sound: e.target.checked }); if (e.target.checked) { unlockAudio(); chime('turn'); } }} /> Sound on my turn</label>
+          {canNotify() && <label className="check small"><input type="checkbox" checked={prefs.notify} onChange={async (e) => { const on = e.target.checked && (await askNotify()); setPref({ notify: on }); }} /> Desktop alert when this tab is in the background</label>}
+          {s.status === 'lobby' || s.status === 'drafting' ? <label className="check small"><input type="checkbox" checked={prefs.confirm} onChange={(e) => setPref({ confirm: e.target.checked })} /> Confirm each ban and pick (no misclicks)</label> : null}
+        </div>
+      )}
 
       {!side && (links[1] || links[2]) && (
         <p className="row">You created this draft:{links[1] && <button className="btn small p1" onClick={() => nav(`/draft/${id}?t=${links[1]}`)}>Play as {s.names[1]}</button>}{links[2] && <button className="btn small p2" onClick={() => nav(`/draft/${id}?t=${links[2]}`)}>Play as {s.names[2]}</button>}</p>
@@ -341,7 +427,14 @@ export default function DraftRoom() {
       <div className="room">
         <SidePanel s={s} x={1} />
         <div className="board">
-          <Board s={s} side={side} onPick={(mid) => act('draft.act', { mapId: mid })} hl={hl} hide={hide} />
+          <Board s={s} side={side} onPick={choose} hl={hl} hide={hide} sel={sel} />
+          {sel && step && (
+            <div className={`confirm-bar k-${step.kind}`} role="alertdialog" aria-label="Confirm your choice">
+              <span>{step.kind === 'ban' ? 'Ban' : 'Pick'} <b>{map(sel)?.name ?? sel}</b>?</span>
+              <button className={'btn ' + (step.kind === 'ban' ? 'danger-solid' : 'primary')} onClick={() => choose(sel)} autoFocus>{step.kind === 'ban' ? 'Confirm ban' : 'Confirm pick'}</button>
+              <button className="btn ghost" onClick={() => setSelRaw(null)}>Cancel</button>
+            </div>
+          )}
           {s.status !== 'lobby' && s.status !== 'drafting' && <p className="muted small" style={{ marginTop: 10 }}>Drafted: {draftedMaps(s).map((x) => map(x)?.name).join(', ')}</p>}
         </div>
         <SidePanel s={s} x={2} />
@@ -351,6 +444,6 @@ export default function DraftRoom() {
         <summary className="muted">Draft log</summary>
         <ul className="small muted">{s.log.slice().reverse().map((l, i) => <li key={i}>{new Date(l.at).toLocaleTimeString()} — {l.text}</li>)}</ul>
       </details>
-    </>
+    </div>
   );
 }
