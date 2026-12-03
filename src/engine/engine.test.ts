@@ -180,3 +180,37 @@ describe('map ranges', () => {
     }
   });
 });
+
+describe('review fixes', () => {
+  it('pool must hold enough maps for Bo5', () => {
+    expect(() => D.createDraft({ preset: bo5, names: { 1: 'a', 2: 'b' }, pool: ids.slice(0, 8) }, 0)).toThrow();
+    expect(D.requiredPool(D.DEFAULT_PRESETS[1])).toBe(8);
+  });
+  it('host swap 220 game may repeat a drafted map without blocking game 5', () => {
+    let { s, rng } = runDraft(ids.slice(0, 9), 'q', bo5, { host: { mode: 'swap', swap220: [ids[40]] } });
+    s = { ...s, host: { ...s.host!, swap220: D.draftedMaps(s).slice(0, 1) } };
+    s = D.chooseMap(s, 1, D.draftedMaps(s)[0], 1, look);
+    expect(D.unplayedDrafted(s)).toHaveLength(4);
+    for (let i = 0; i < 5 && s.status === 'series'; i++) {
+      const g = D.currentGame(s)!;
+      if (!g.mapId) s = D.chooseMap(s, g.chooser as 1 | 2, D.unplayedDrafted(s)[0], 2, look);
+      s = D.report(s, 1, i % 2 ? 1 : 2, 3); s = D.confirm(s, 2, true, 4, rng, look);
+    }
+    expect(s.status).toBe('done');
+  });
+  it('stopped series cannot be confirmed later', () => {
+    let { s, rng } = runDraft(ids.slice(0, 9));
+    s = D.report(s, 1, 1, 10); s = D.confirm(s, 2, false, 11, rng, look);
+    expect(() => D.confirm(s, 2, true, 12, rng, look)).toThrow();
+  });
+  it('grand final reset follows the lower-bracket champion, not the slot', () => {
+    const t = tour(4); const st = T.defaultStage('double_elim'); t.stages = [st];
+    t.matches = T.genDoubleElim(st, t.entrants.map((e) => e.id)); T.resolve(t);
+    let guard = 0;
+    while (t.matches.some((m) => m.status === 'ready' && m.bracket !== 'GF') && guard++ < 20) { for (const m of t.matches.filter((x) => x.status === 'ready' && x.bracket !== 'GF')) finish(m, [1, 1, 1], st); T.resolve(t); }
+    const gf = t.matches.find((m) => m.bracket === 'GF')!;
+    [gf.a, gf.b] = [gf.b, gf.a]; // sides swapped (upper player is now b)
+    finish(gf, [2, 2, 2], st); T.resolve(t); // upper player (b) wins
+    expect(t.matches.find((m) => m.bracket === 'GF2')!.status).toBe('bye');
+  });
+});

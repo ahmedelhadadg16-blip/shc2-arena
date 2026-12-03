@@ -54,7 +54,7 @@ function Table({ t, stage, group, playoff }: { t: Tournament; stage: Stage; grou
   const ids = group !== undefined ? T.groupMembers(t, stage)[group] : undefined;
   const rows = T.standings(t, stage, ids, group);
   const perGame = stage.scoring.mode === 'per_game';
-  const tied = rows.filter((r) => r.tiedForPlayoff);
+  const groups = Array.from(new Set(rows.filter((r) => r.tiedForPlayoff).map((r) => r.tieGroup))).map((g) => rows.filter((r) => r.tieGroup === g && r.tiedForPlayoff));
   return (
     <div className="stack">
       <table className="t">
@@ -69,7 +69,7 @@ function Table({ t, stage, group, playoff }: { t: Tournament; stage: Stage; grou
         ))}</tbody>
       </table>
       <p className="muted small">Points: {perGame ? `${stage.scoring.win} per game won, ${stage.scoring.draw} per drawn game` : `${stage.scoring.win} per series won, ${stage.scoring.draw} per drawn series`}. Ties: {stage.tiebreaks.map((x) => T.TIEBREAK_NAMES[x]).join(' → ') || 'none'}{stage.format === 'arena_rr' ? ' → Bo1 on a random 220 map' : ''}.</p>
-      {tied.length > 1 && playoff && <button className="btn" onClick={() => playoff(tied.map((r) => r.id))}>Create tie-break playoff ({tied.map((r) => r.name).join(' vs ')})</button>}
+      {playoff && groups.filter((g) => g.length > 1).map((g) => <button key={g[0].id} className="btn" onClick={() => playoff(g.map((r) => r.id))}>Create tie-break playoff ({g.map((r) => r.name).join(' vs ')})</button>)}
     </div>
   );
 }

@@ -72,6 +72,14 @@ export function poolNeeds(p: Preset): { min: number; picks: number; bans: number
   return { min: picks + bans + deciderFromPool, picks, bans };
 }
 
+/** Maps the pool must hold so every step can be played AND there are enough maps for every game. */
+export function requiredPool(p: Preset): number {
+  const n = poolNeeds(p);
+  const fromDecider = p.decider === 'leftover' ? 1 : 0;
+  const gamesFromPool = p.fillRandom ? Math.max(n.picks + fromDecider, p.bestOf - (p.decider === 'map_rule' ? 1 : 0)) : n.picks + fromDecider;
+  return n.bans + gamesFromPool;
+}
+
 /* ---------------- create / lobby ---------------- */
 
 export interface CreateOpts {
@@ -91,8 +99,8 @@ export function createDraft(o: CreateOpts, now: number): DraftState {
   const errs = validatePreset(o.preset);
   if (errs.length) fail(errs[0]);
   if (new Set(o.pool).size !== o.pool.length) fail('The pool has the same map twice.');
-  const need = poolNeeds(o.preset);
-  if (o.pool.length < need.picks + need.bans) fail(`This preset needs at least ${need.picks + need.bans} maps in the pool (it has ${o.pool.length}).`);
+  const required = requiredPool(o.preset);
+  if (o.pool.length < required) fail(`This preset needs at least ${required} maps in the pool for Bo${o.preset.bestOf} (it has ${o.pool.length}).`);
   if (o.preset.decider === 'map_rule' && !(o.rrPool && o.rrPool.length)) fail('This preset uses the map-rule randomizer — add its pool (second set code).');
   return {
     id: uid('d'), version: 1, createdAt: now, updatedAt: now, title: o.title,
@@ -301,7 +309,8 @@ function pickedBy(s: DraftState, mapId: string): Side | 0 {
 }
 
 export function unplayedDrafted(s: DraftState): string[] {
-  const played = new Set(s.games.map((g) => g.mapId).filter(Boolean));
+  // the host-swap 220 game may repeat a drafted map: it does not use that drafted map up
+  const played = new Set(s.games.filter((g) => g.source !== 'host_swap_220').map((g) => g.mapId).filter(Boolean));
   return draftedMaps(s).filter((m) => !played.has(m));
 }
 
@@ -342,6 +351,8 @@ export function chooseMap(st: DraftState, side: Side, mapId: string, now: number
   if (g!.chooser !== side) fail(`${s.names[g!.chooser as Side] ?? 'The other player'} chooses this map.`);
   if (g!.source === 'host_swap_220') {
     if (!s.host?.swap220?.includes(mapId)) fail('Choose one of the 220 maps.');
+  } else if (g!.source === 'replay') {
+    if (!draftedMaps(s).includes(mapId)) fail('Choose one of the drafted maps.');
   } else if (!unplayedDrafted(s).includes(mapId)) fail('Choose one of the drafted maps that has not been played.');
   g!.mapId = mapId;
   if (g!.source !== 'host_swap_220') g!.pickedBy = pickedBy(s, mapId);
@@ -367,6 +378,7 @@ export function choosePosition(st: DraftState, side: Side, position: string, now
 
 export function report(st: DraftState, side: Side, result: Side | 'draw', now: number, capReached = false): DraftState {
   if (st.status !== 'series') fail('The series is not running.');
+  if (result !== 1 && result !== 2 && result !== 'draw') fail('Unknown result.');
   const s = clone(st);
   const g = currentGame(s);
   if (!g || !g.mapId) fail('There is no game to report.');
@@ -379,6 +391,7 @@ export function report(st: DraftState, side: Side, result: Side | 'draw', now: n
 }
 
 export function confirm(st: DraftState, side: Side, agree: boolean, now: number, rng: Rng, maps: MapLookup, playAll = false): DraftState {
+  if (st.status !== 'series') fail('The series is not running.');
   const s = clone(st);
   const g = currentGame(s);
   if (!g?.report) fail('Nothing to confirm.');

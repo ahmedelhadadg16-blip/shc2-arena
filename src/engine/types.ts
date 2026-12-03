@@ -187,6 +187,7 @@ export interface DraftState {
   games: Game[];
   host?: HostSettings;
   tournament?: { id: string; matchId: string };
+  playAll?: boolean;          // every game of the series is played (tournament setting)
   stopReason?: string;
   log: { at: number; text: string }[];
 }
@@ -283,6 +284,7 @@ export interface Tournament {
   registrationOpen?: boolean;
   log: { at: number; text: string; by?: string }[];
   deleted?: boolean;
+  version?: number;
 }
 
 export interface HistoryEntry { tournamentId: string; name: string; date: string; official: boolean; placements: { name: string; place: number }[] }

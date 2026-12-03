@@ -33,6 +33,17 @@ export function drawPool(rng: Rng, maps: MapDef[], groups: SetGroup[], limits: S
     byCat.set(g.category, shuffle(rng, list));
     if (list.length < g.count) throw new Error(`Not enough maps of type "${g.category}" (need ${g.count}, have ${list.length})`);
   }
+  // 1) rejection sampling: every valid set is equally likely
+  for (let t = 0; t < 4000; t++) {
+    const pick: MapDef[] = [];
+    const usedR = new Set<string>();
+    for (const g of groups) {
+      const list = shuffle(rng, byCat.get(g.category)!.filter((m) => !usedR.has(m.id))).slice(0, g.count);
+      list.forEach((m) => usedR.add(m.id)); pick.push(...list);
+    }
+    if (pick.length === slots.length && limitsOk(pick, limits, true)) return shuffle(rng, pick);
+  }
+  // 2) rare tight rules: fall back to a randomized search
   const chosen: MapDef[] = [];
   const used = new Set<string>();
   let tries = 0;

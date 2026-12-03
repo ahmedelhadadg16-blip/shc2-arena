@@ -225,11 +225,30 @@ export function resolve(t: Tournament): Tournament {
     // grand final reset: only if the lower-bracket player won GF
     const gf = t.matches.find((m) => m.bracket === 'GF'), gf2 = t.matches.find((m) => m.bracket === 'GF2');
     if (gf && gf2 && gf.status === 'done' && gf2.status === 'waiting') {
-      if (gf.winner === 'b') { gf2.a = gf.a; gf2.b = gf.b; gf2.status = 'ready'; changed = true; }
+      const lbChamp = gf.srcB ? matchResult(byId.get(gf.srcB.match)!).winnerId : null;
+      if (lbChamp && matchResult(gf).winnerId === lbChamp) { gf2.a = gf.a; gf2.b = gf.b; gf2.sidesSet = gf.sidesSet; gf2.sideReason = gf.sideReason; gf2.status = 'ready'; changed = true; }
       else { gf2.status = 'bye'; gf2.winner = null; gf2.note = 'Not needed — the upper-bracket player won'; changed = true; }
     }
   }
   return t;
+}
+
+/** After a finished result is changed: clear later bracket slots that depended on it (only matches not played yet).
+ *  Returns the ids of later matches that were ALREADY played and now may be wrong (organizer should check them). */
+export function resetDownstream(t: Tournament, matchId: string): string[] {
+  const warn: string[] = [];
+  for (const m of t.matches) {
+    for (const k of ['A', 'B'] as const) {
+      const src = k === 'A' ? m.srcA : m.srcB;
+      if (src?.match !== matchId) continue;
+      const played = m.status === 'done' || m.status === 'live' || !!m.draftId || m.games.length > 0;
+      if (played) { warn.push(m.id); continue; }
+      if (k === 'A') m.a = undefined; else m.b = undefined;
+      m.status = 'waiting'; m.winner = null; m.sidesSet = false; m.sideReason = undefined;
+      warn.push(...resetDownstream(t, m.id).filter((x) => x !== m.id));
+    }
+  }
+  return warn;
 }
 
 export function applyGames(m: Match, games: Match['games'], bestOf: number, playAll = false, elimination = false): Match {
@@ -253,7 +272,7 @@ export interface Row {
   sW: number; sD: number; sL: number;      // series
   gW: number; gD: number; gL: number;      // games
   points: number; bonus: number; buchholz: number;
-  notes: string[]; place: number; tiedForPlayoff?: boolean;
+  notes: string[]; place: number; tiedForPlayoff?: boolean; tieGroup?: number;
 }
 
 export function standings(t: Tournament, stage: Stage, onlyIds?: string[], group?: number): Row[] {
@@ -303,9 +322,10 @@ export function standings(t: Tournament, stage: Stage, onlyIds?: string[], group
     }
   };
 
+  let tieId = 0;
   const rank = (group: Row[], chain: TieBreak[]): Row[] => {
     if (group.length <= 1 || !chain.length) {
-      if (group.length > 1) group.forEach((r) => { r.tiedForPlayoff = true; });
+      if (group.length > 1) { const id = ++tieId; group.forEach((r) => { r.tiedForPlayoff = true; r.tieGroup = id; }); }
       return group;
     }
     const [tb, ...rest] = chain;
@@ -336,15 +356,21 @@ export function standings(t: Tournament, stage: Stage, onlyIds?: string[], group
     i = j + 1;
   }
   // places (tied-for-playoff rows share a place until the playoff is played)
-  result.forEach((r, i) => { r.place = i > 0 && r.tiedForPlayoff && result[i - 1].tiedForPlayoff && result[i - 1].points + result[i - 1].bonus === r.points + r.bonus ? result[i - 1].place : i + 1; });
+  const setPlaces = () => result.forEach((r, i) => { r.place = i > 0 && r.tiedForPlayoff && result[i - 1].tieGroup === r.tieGroup ? result[i - 1].place : i + 1; });
+  setPlaces();
   // a finished playoff (bracket PO) decides tied players
   const po = t.matches.filter((m) => m.stage === stage.id && m.bracket === 'PO' && m.status === 'done');
   for (const m of po) {
     const w = matchResult(m).winnerId, l = matchResult(m).loserId;
     const iw = result.findIndex((r) => r.id === w), il = result.findIndex((r) => r.id === l);
-    if (iw > il && il >= 0) { const [rw] = result.splice(iw, 1); result.splice(il, 0, rw); }
-    for (const r of result) if (r.id === w || r.id === l) r.tiedForPlayoff = false;
-    result.forEach((r, i) => { if (!r.tiedForPlayoff) r.place = i + 1; });
+    if (iw < 0 || il < 0 || !result[iw].tieGroup || result[iw].tieGroup !== result[il].tieGroup) continue; // only inside one tie group
+    if (iw > il) { const [rw] = result.splice(iw, 1); result.splice(il, 0, rw); }
+    const g = result[Math.min(iw, il)].tieGroup;
+    const played = po.filter((x) => [x.a, x.b].every((id) => result.find((r) => r.id === id)?.tieGroup === g));
+    const members = result.filter((r) => r.tieGroup === g);
+    // the group is settled once every pair in it has played its playoff
+    if (played.length >= (members.length * (members.length - 1)) / 2) for (const r of members) r.tiedForPlayoff = false;
+    setPlaces();
     result.find((r) => r.id === w)?.notes.push('won the tie-break playoff');
   }
   return result;

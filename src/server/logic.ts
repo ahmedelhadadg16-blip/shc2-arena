@@ -51,6 +51,7 @@ async function tournamentRole(store: Store, s: DraftState, user?: User | null): 
   if (!t) return { t: null, organizer: isAdmin(user), side: 0 };
   const organizer = isAdmin(user) || (!!user && t.ownerId === user.id);
   const m = t.matches.find((x) => x.id === s.tournament!.matchId);
+  if (!m || m.draftId !== s.id) return { t: null, organizer: isAdmin(user), side: 0 }; // not this match's real draft
   let side: Side | 0 = 0;
   if (user && m) {
     const ea = t.entrants.find((e) => e.id === m.a), eb = t.entrants.find((e) => e.id === m.b);
@@ -64,7 +65,7 @@ async function syncTournament(store: Store, s: DraftState) {
   const t = await store.getTournament(s.tournament.id);
   if (!t) return;
   const m = t.matches.find((x) => x.id === s.tournament!.matchId);
-  if (!m) return;
+  if (!m || m.draftId !== s.id) return; // only the draft the tournament itself started may write results
   const stage = t.stages.find((x) => x.id === m.stage)!;
   const games = s.games.filter((g) => g.result).map((g) => ({ mapId: g.mapId ?? undefined, result: g.result! }));
   if (m.editedBy && m.status === 'done') return; // organizer already fixed this match by hand
@@ -74,6 +75,7 @@ async function syncTournament(store: Store, s: DraftState) {
   const history = (await store.getContent<HistoryEntry[]>('history')) ?? [];
   T.setSides(t, history, rngFrom(), (await store.getContent<PlayerAlias[]>('players')) ?? []);
   await finishIfDone(store, t);
+  t.version = (t.version ?? 0) + 1;
   await store.putTournament(t);
   await store.notify('t:' + t.id);
 }
@@ -183,7 +185,9 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
 
     /* ---------- drafts ---------- */
     case 'draft.create': {
-      const s = D.createDraft(req.opts, now);
+      const { tournament: _ignored, ...opts } = req.opts ?? {};
+      void _ignored;
+      const s = D.createDraft(opts, now);
       const secrets: Secrets = { 1: makeSeed().slice(0, 18), 2: makeSeed().slice(0, 18) };
       await store.putDraft(s, secrets, null);
       return { id: s.id, tokens: secrets };
@@ -211,7 +215,7 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
     case 'draft.chooseMap': return draftOp((s, side, c) => D.chooseMap(s, side as Side, req.mapId, now, c.look));
     case 'draft.position': return draftOp((s, side, c) => D.choosePosition(s, side as Side, req.position, now, c.look));
     case 'draft.report': return draftOp((s, side) => D.report(s, side as Side, req.result, now, !!req.cap));
-    case 'draft.confirm': return draftOp((s, side, c) => D.confirm(s, side as Side, !!req.agree, now, rng, c.look));
+    case 'draft.confirm': return draftOp((s, side, c) => D.confirm(s, side as Side, !!req.agree, now, rng, c.look, !!s.playAll));
     case 'draft.timeout': {
       const row = await store.getDraft(req.id);
       if (!row) throw new ApiError('Draft not found.', 404);
@@ -223,7 +227,7 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
     }
     case 'draft.setResult': return draftOp((s, _side, c) => {
       if (!c.organizer) deny('Only the tournament organizer or an admin can edit results.');
-      return D.setResult(s, req.gameIndex, req.result, user?.name ?? 'organizer', now, rng, c.look);
+      return D.setResult(s, req.gameIndex, req.result, user?.name ?? 'organizer', now, rng, c.look, !!s.playAll);
     }, true);
     case 'draft.list': {
       if (!isAdmin(user)) deny('Only admins can see all drafts.');
@@ -255,8 +259,20 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
       if (!old) throw new ApiError('Tournament not found.', 404);
       if (!(isAdmin(user) || old.ownerId === user?.id)) deny('Only the organizer or an admin can change this tournament.');
       const t: Tournament = req.t;
+      if ((t.version ?? 0) !== (old.version ?? 0)) throw new ApiError('This tournament changed while you were editing (a result came in). Reload the page and try again.', 409);
+      t.version = (old.version ?? 0) + 1;
       t.ownerId = old.ownerId; t.ownerName = old.ownerName;
       if (!isAdmin(user)) t.official = old.official;
+      const warn: string[] = [];
+      for (const m of t.matches) {
+        const o = old.matches.find((x) => x.id === m.id);
+        if (!o) continue;
+        // a result reported through the match's draft is kept unless the organizer edited this match now
+        if (o.draftId && m.editedBy === o.editedBy) Object.assign(m, { games: o.games, scoreA: o.scoreA, scoreB: o.scoreB, winner: o.winner, status: o.status, draftId: o.draftId, note: o.note });
+        const changed = o.status === 'done' && (o.winner !== m.winner || m.status !== 'done');
+        if (changed) warn.push(...T.resetDownstream(t, m.id));
+      }
+      if (warn.length) t.log.push({ at: now, text: `Result changed — check matches already played after it: ${warn.join(', ')}`, by: user?.name });
       T.resolve(t);
       T.setSides(t, (await store.getContent<HistoryEntry[]>('history')) ?? [], rng, (await store.getContent<PlayerAlias[]>('players')) ?? []);
       await finishIfDone(store, t);
@@ -277,8 +293,9 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
       if (!t) throw new ApiError('Tournament not found.', 404);
       if (!t.registrationOpen || t.status === 'running' || t.status === 'finished') deny('Registration is closed.');
       if (t.entrants.some((e) => e.profileId === user!.id)) return t;
-      t.entrants.push({ id: uid('e'), name: req.name || user!.name, profileId: user!.id, seed: t.entrants.length + 1 });
+      t.entrants.push({ id: uid('e'), name: user!.name, profileId: user!.id, seed: t.entrants.length + 1 });
       t.log.push({ at: now, text: `${user!.name} registered`, by: user!.name });
+      t.version = (t.version ?? 0) + 1;
       await store.putTournament(t);
       await store.notify('t:' + t.id);
       return t;
@@ -293,6 +310,7 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
       if (m.draftId) deny('The draft already started — ask the organizer.');
       m.host = { mode: 'swap', swap220: t.rr220 ?? [], note: `Ping veto by ${user?.name ?? 'organizer'}` };
       t.log.push({ at: now, text: `Host swap for ${m.id} (ping veto)`, by: user?.name });
+      t.version = (t.version ?? 0) + 1;
       await store.putTournament(t);
       await store.notify('t:' + t.id);
       return t;
@@ -316,9 +334,10 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
           preset, names: { 1: name(m.a), 2: name(m.b) }, pool: t.pool, rrPool: t.rrPool, rrConfig: rrCfgs.find((c) => c.id === preset.rrConfigId) ?? rrCfgs[0],
           setCode: t.setCode, host: m.host ?? { mode: 'agreed' }, tournament: { id: t.id, matchId: m.id }, title: `${t.name} — ${m.id}`,
         }, now);
+        s.playAll = !!stage.playAllGames;
         const secrets: Secrets = { 1: makeSeed().slice(0, 18), 2: makeSeed().slice(0, 18) };
         await store.putDraft(s, secrets, null);
-        m.draftId = s.id; m.status = 'live';
+        m.draftId = s.id; m.status = 'live'; t.version = (t.version ?? 0) + 1;
         await store.putTournament(t);
         await store.notify('t:' + t.id);
       }

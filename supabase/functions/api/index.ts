@@ -243,12 +243,18 @@ function poolNeeds(p) {
   const deciderFromPool = p.decider === "leftover" ? 1 : 0;
   return { min: picks + bans + deciderFromPool, picks, bans };
 }
+function requiredPool(p) {
+  const n = poolNeeds(p);
+  const fromDecider = p.decider === "leftover" ? 1 : 0;
+  const gamesFromPool = p.fillRandom ? Math.max(n.picks + fromDecider, p.bestOf - (p.decider === "map_rule" ? 1 : 0)) : n.picks + fromDecider;
+  return n.bans + gamesFromPool;
+}
 function createDraft(o, now) {
   const errs = validatePreset(o.preset);
   if (errs.length) fail(errs[0]);
   if (new Set(o.pool).size !== o.pool.length) fail("The pool has the same map twice.");
-  const need = poolNeeds(o.preset);
-  if (o.pool.length < need.picks + need.bans) fail(`This preset needs at least ${need.picks + need.bans} maps in the pool (it has ${o.pool.length}).`);
+  const required = requiredPool(o.preset);
+  if (o.pool.length < required) fail(`This preset needs at least ${required} maps in the pool for Bo${o.preset.bestOf} (it has ${o.pool.length}).`);
   if (o.preset.decider === "map_rule" && !(o.rrPool && o.rrPool.length)) fail("This preset uses the map-rule randomizer \u2014 add its pool (second set code).");
   return {
     id: uid("d"),
@@ -452,7 +458,7 @@ function pickedBy(s, mapId) {
   return a?.side ?? 0;
 }
 function unplayedDrafted(s) {
-  const played = new Set(s.games.map((g) => g.mapId).filter(Boolean));
+  const played = new Set(s.games.filter((g) => g.source !== "host_swap_220").map((g) => g.mapId).filter(Boolean));
   return draftedMaps(s).filter((m) => !played.has(m));
 }
 function score(s) {
@@ -490,6 +496,8 @@ function chooseMap(st, side, mapId, now, maps) {
   if (g.chooser !== side) fail(`${s.names[g.chooser] ?? "The other player"} chooses this map.`);
   if (g.source === "host_swap_220") {
     if (!s.host?.swap220?.includes(mapId)) fail("Choose one of the 220 maps.");
+  } else if (g.source === "replay") {
+    if (!draftedMaps(s).includes(mapId)) fail("Choose one of the drafted maps.");
   } else if (!unplayedDrafted(s).includes(mapId)) fail("Choose one of the drafted maps that has not been played.");
   g.mapId = mapId;
   if (g.source !== "host_swap_220") g.pickedBy = pickedBy(s, mapId);
@@ -512,6 +520,7 @@ function choosePosition(st, side, position, now, maps) {
 }
 function report(st, side, result, now, capReached = false) {
   if (st.status !== "series") fail("The series is not running.");
+  if (result !== 1 && result !== 2 && result !== "draw") fail("Unknown result.");
   const s = clone(st);
   const g = currentGame(s);
   if (!g || !g.mapId) fail("There is no game to report.");
@@ -523,6 +532,7 @@ function report(st, side, result, now, capReached = false) {
   return s;
 }
 function confirm(st, side, agree, now, rng, maps, playAll = false) {
+  if (st.status !== "series") fail("The series is not running.");
   const s = clone(st);
   const g = currentGame(s);
   if (!g?.report) fail("Nothing to confirm.");
@@ -672,9 +682,12 @@ function resolve(t) {
     }
     const gf = t.matches.find((m) => m.bracket === "GF"), gf2 = t.matches.find((m) => m.bracket === "GF2");
     if (gf && gf2 && gf.status === "done" && gf2.status === "waiting") {
-      if (gf.winner === "b") {
+      const lbChamp = gf.srcB ? matchResult(byId.get(gf.srcB.match)).winnerId : null;
+      if (lbChamp && matchResult(gf).winnerId === lbChamp) {
         gf2.a = gf.a;
         gf2.b = gf.b;
+        gf2.sidesSet = gf.sidesSet;
+        gf2.sideReason = gf.sideReason;
         gf2.status = "ready";
         changed = true;
       } else {
@@ -686,6 +699,28 @@ function resolve(t) {
     }
   }
   return t;
+}
+function resetDownstream(t, matchId) {
+  const warn = [];
+  for (const m of t.matches) {
+    for (const k of ["A", "B"]) {
+      const src = k === "A" ? m.srcA : m.srcB;
+      if (src?.match !== matchId) continue;
+      const played = m.status === "done" || m.status === "live" || !!m.draftId || m.games.length > 0;
+      if (played) {
+        warn.push(m.id);
+        continue;
+      }
+      if (k === "A") m.a = void 0;
+      else m.b = void 0;
+      m.status = "waiting";
+      m.winner = null;
+      m.sidesSet = false;
+      m.sideReason = void 0;
+      warn.push(...resetDownstream(t, m.id).filter((x) => x !== m.id));
+    }
+  }
+  return warn;
 }
 function applyGames(m, games, bestOf, playAll = false, elimination = false) {
   m.games = games;
@@ -791,11 +826,16 @@ function standings(t, stage, onlyIds, group) {
         return -seedOf(r.id);
     }
   };
+  let tieId = 0;
   const rank = (group2, chain) => {
     if (group2.length <= 1 || !chain.length) {
-      if (group2.length > 1) group2.forEach((r) => {
-        r.tiedForPlayoff = true;
-      });
+      if (group2.length > 1) {
+        const id = ++tieId;
+        group2.forEach((r) => {
+          r.tiedForPlayoff = true;
+          r.tieGroup = id;
+        });
+      }
       return group2;
     }
     const [tb, ...rest] = chain;
@@ -830,21 +870,24 @@ function standings(t, stage, onlyIds, group) {
     result.push(...rank(byPts.slice(i, j + 1), stage.tiebreaks));
     i = j + 1;
   }
-  result.forEach((r, i) => {
-    r.place = i > 0 && r.tiedForPlayoff && result[i - 1].tiedForPlayoff && result[i - 1].points + result[i - 1].bonus === r.points + r.bonus ? result[i - 1].place : i + 1;
+  const setPlaces = () => result.forEach((r, i) => {
+    r.place = i > 0 && r.tiedForPlayoff && result[i - 1].tieGroup === r.tieGroup ? result[i - 1].place : i + 1;
   });
+  setPlaces();
   const po = t.matches.filter((m) => m.stage === stage.id && m.bracket === "PO" && m.status === "done");
   for (const m of po) {
     const w = matchResult(m).winnerId, l = matchResult(m).loserId;
     const iw = result.findIndex((r) => r.id === w), il = result.findIndex((r) => r.id === l);
-    if (iw > il && il >= 0) {
+    if (iw < 0 || il < 0 || !result[iw].tieGroup || result[iw].tieGroup !== result[il].tieGroup) continue;
+    if (iw > il) {
       const [rw] = result.splice(iw, 1);
       result.splice(il, 0, rw);
     }
-    for (const r of result) if (r.id === w || r.id === l) r.tiedForPlayoff = false;
-    result.forEach((r, i) => {
-      if (!r.tiedForPlayoff) r.place = i + 1;
-    });
+    const g = result[Math.min(iw, il)].tieGroup;
+    const played = po.filter((x) => [x.a, x.b].every((id) => result.find((r) => r.id === id)?.tieGroup === g));
+    const members = result.filter((r) => r.tieGroup === g);
+    if (played.length >= members.length * (members.length - 1) / 2) for (const r of members) r.tiedForPlayoff = false;
+    setPlaces();
     result.find((r) => r.id === w)?.notes.push("won the tie-break playoff");
   }
   return result;
@@ -942,6 +985,16 @@ function drawPool(rng, maps, groups, limits, exclude) {
     byCat.set(g.category, shuffle(rng, list));
     if (list.length < g.count) throw new Error(`Not enough maps of type "${g.category}" (need ${g.count}, have ${list.length})`);
   }
+  for (let t = 0; t < 4e3; t++) {
+    const pick2 = [];
+    const usedR = /* @__PURE__ */ new Set();
+    for (const g of groups) {
+      const list = shuffle(rng, byCat.get(g.category).filter((m) => !usedR.has(m.id))).slice(0, g.count);
+      list.forEach((m) => usedR.add(m.id));
+      pick2.push(...list);
+    }
+    if (pick2.length === slots.length && limitsOk(pick2, limits, true)) return shuffle(rng, pick2);
+  }
   const chosen = [];
   const used = /* @__PURE__ */ new Set();
   let tries = 0;
@@ -1006,6 +1059,7 @@ async function tournamentRole(store2, s, user) {
   if (!t) return { t: null, organizer: isAdmin(user), side: 0 };
   const organizer = isAdmin(user) || !!user && t.ownerId === user.id;
   const m = t.matches.find((x) => x.id === s.tournament.matchId);
+  if (!m || m.draftId !== s.id) return { t: null, organizer: isAdmin(user), side: 0 };
   let side = 0;
   if (user && m) {
     const ea = t.entrants.find((e) => e.id === m.a), eb = t.entrants.find((e) => e.id === m.b);
@@ -1019,7 +1073,7 @@ async function syncTournament(store2, s) {
   const t = await store2.getTournament(s.tournament.id);
   if (!t) return;
   const m = t.matches.find((x) => x.id === s.tournament.matchId);
-  if (!m) return;
+  if (!m || m.draftId !== s.id) return;
   const stage = t.stages.find((x) => x.id === m.stage);
   const games = s.games.filter((g) => g.result).map((g) => ({ mapId: g.mapId ?? void 0, result: g.result }));
   if (m.editedBy && m.status === "done") return;
@@ -1029,6 +1083,7 @@ async function syncTournament(store2, s) {
   const history = await store2.getContent("history") ?? [];
   setSides(t, history, rngFrom(), await store2.getContent("players") ?? []);
   await finishIfDone(store2, t);
+  t.version = (t.version ?? 0) + 1;
   await store2.putTournament(t);
   await store2.notify("t:" + t.id);
 }
@@ -1135,7 +1190,9 @@ async function handle(store2, req, user, now = Date.now()) {
     }
     /* ---------- drafts ---------- */
     case "draft.create": {
-      const s = createDraft(req.opts, now);
+      const { tournament: _ignored, ...opts } = req.opts ?? {};
+      void _ignored;
+      const s = createDraft(opts, now);
       const secrets = { 1: makeSeed().slice(0, 18), 2: makeSeed().slice(0, 18) };
       await store2.putDraft(s, secrets, null);
       return { id: s.id, tokens: secrets };
@@ -1170,7 +1227,7 @@ async function handle(store2, req, user, now = Date.now()) {
     case "draft.report":
       return draftOp((s, side) => report(s, side, req.result, now, !!req.cap));
     case "draft.confirm":
-      return draftOp((s, side, c) => confirm(s, side, !!req.agree, now, rng, c.look));
+      return draftOp((s, side, c) => confirm(s, side, !!req.agree, now, rng, c.look, !!s.playAll));
     case "draft.timeout": {
       const row = await store2.getDraft(req.id);
       if (!row) throw new ApiError("Draft not found.", 404);
@@ -1183,7 +1240,7 @@ async function handle(store2, req, user, now = Date.now()) {
     case "draft.setResult":
       return draftOp((s, _side, c) => {
         if (!c.organizer) deny("Only the tournament organizer or an admin can edit results.");
-        return setResult(s, req.gameIndex, req.result, user?.name ?? "organizer", now, rng, c.look);
+        return setResult(s, req.gameIndex, req.result, user?.name ?? "organizer", now, rng, c.look, !!s.playAll);
       }, true);
     case "draft.list": {
       if (!isAdmin(user)) deny("Only admins can see all drafts.");
@@ -1232,9 +1289,20 @@ async function handle(store2, req, user, now = Date.now()) {
       if (!old) throw new ApiError("Tournament not found.", 404);
       if (!(isAdmin(user) || old.ownerId === user?.id)) deny("Only the organizer or an admin can change this tournament.");
       const t = req.t;
+      if ((t.version ?? 0) !== (old.version ?? 0)) throw new ApiError("This tournament changed while you were editing (a result came in). Reload the page and try again.", 409);
+      t.version = (old.version ?? 0) + 1;
       t.ownerId = old.ownerId;
       t.ownerName = old.ownerName;
       if (!isAdmin(user)) t.official = old.official;
+      const warn = [];
+      for (const m of t.matches) {
+        const o = old.matches.find((x) => x.id === m.id);
+        if (!o) continue;
+        if (o.draftId && m.editedBy === o.editedBy) Object.assign(m, { games: o.games, scoreA: o.scoreA, scoreB: o.scoreB, winner: o.winner, status: o.status, draftId: o.draftId, note: o.note });
+        const changed = o.status === "done" && (o.winner !== m.winner || m.status !== "done");
+        if (changed) warn.push(...resetDownstream(t, m.id));
+      }
+      if (warn.length) t.log.push({ at: now, text: `Result changed \u2014 check matches already played after it: ${warn.join(", ")}`, by: user?.name });
       resolve(t);
       setSides(t, await store2.getContent("history") ?? [], rng, await store2.getContent("players") ?? []);
       await finishIfDone(store2, t);
@@ -1255,8 +1323,9 @@ async function handle(store2, req, user, now = Date.now()) {
       if (!t) throw new ApiError("Tournament not found.", 404);
       if (!t.registrationOpen || t.status === "running" || t.status === "finished") deny("Registration is closed.");
       if (t.entrants.some((e) => e.profileId === user.id)) return t;
-      t.entrants.push({ id: uid("e"), name: req.name || user.name, profileId: user.id, seed: t.entrants.length + 1 });
+      t.entrants.push({ id: uid("e"), name: user.name, profileId: user.id, seed: t.entrants.length + 1 });
       t.log.push({ at: now, text: `${user.name} registered`, by: user.name });
+      t.version = (t.version ?? 0) + 1;
       await store2.putTournament(t);
       await store2.notify("t:" + t.id);
       return t;
@@ -1271,6 +1340,7 @@ async function handle(store2, req, user, now = Date.now()) {
       if (m.draftId) deny("The draft already started \u2014 ask the organizer.");
       m.host = { mode: "swap", swap220: t.rr220 ?? [], note: `Ping veto by ${user?.name ?? "organizer"}` };
       t.log.push({ at: now, text: `Host swap for ${m.id} (ping veto)`, by: user?.name });
+      t.version = (t.version ?? 0) + 1;
       await store2.putTournament(t);
       await store2.notify("t:" + t.id);
       return t;
@@ -1301,10 +1371,12 @@ async function handle(store2, req, user, now = Date.now()) {
           tournament: { id: t.id, matchId: m.id },
           title: `${t.name} \u2014 ${m.id}`
         }, now);
+        s.playAll = !!stage.playAllGames;
         const secrets = { 1: makeSeed().slice(0, 18), 2: makeSeed().slice(0, 18) };
         await store2.putDraft(s, secrets, null);
         m.draftId = s.id;
         m.status = "live";
+        t.version = (t.version ?? 0) + 1;
         await store2.putTournament(t);
         await store2.notify("t:" + t.id);
       }
