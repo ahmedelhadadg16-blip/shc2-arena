@@ -126,6 +126,15 @@ export async function handle(store: Store, req: Req, user: User | null, now = Da
   switch (req.op) {
     /* ---------- content (maps, presets, rules …) ---------- */
     case 'content.get': return store.getContent(req.key);
+    case 'content.seed': { // first run online: copy the starting data into the database (only missing keys)
+      if (!isAdmin(user)) deny('Only admins can do this.');
+      const done: string[] = [];
+      for (const [k, v] of Object.entries(req.values as Record<string, unknown>)) {
+        if ((await store.getContent(k)) == null) { await store.setContent(k, v); done.push(k); }
+      }
+      if (done.length) await store.notify('content');
+      return { seeded: done };
+    }
     case 'content.set': {
       if (!isAdmin(user)) deny('Only admins can change this.');
       await store.setContent(req.key, req.value);

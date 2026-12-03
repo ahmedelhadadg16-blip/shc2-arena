@@ -3,7 +3,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { handle, ApiError, type Store, type User } from '../../../src/server/logic';
 import type { DraftState, MapSet, Tournament } from '../../../src/engine/types';
-import { DEFAULT_CONTENT } from '../../../src/data/defaults';
 
 declare const Deno: { env: { get(k: string): string | undefined }; serve(h: (r: Request) => Response | Promise<Response>): void };
 
@@ -39,7 +38,7 @@ const store: Store = {
   },
   async getContent(key) {
     const r = must(await db.from('content').select('value').eq('key', key).maybeSingle());
-    return (r?.value ?? DEFAULT_CONTENT[key] ?? null) as never;
+    return (r?.value ?? null) as never;
   },
   async setContent(key, value) { must(await db.from('content').upsert({ key, value, updated_at: new Date().toISOString() })); },
   async getTournament(id) {

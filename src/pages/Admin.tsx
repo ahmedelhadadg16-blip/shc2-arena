@@ -4,7 +4,8 @@ import type { Category, DraftState, HistoryEntry, Level, MapDef, PlayerAlias, Pr
 import { LEVELS, TRADE_NAMES } from '../engine/types';
 import { DEFAULT_RR_CONFIG, LOBBY_GOLD, MARKET_VALUES, PEACE_OPTIONS, distribution } from '../engine/randomizer';
 import { score } from '../engine/draft';
-import { call, invalidate, uploadFile, ONLINE } from '../lib/api';
+import { call, invalidate, uploadFile, ONLINE, sb } from '../lib/api';
+import { DEFAULT_CONTENT } from '../data/defaults';
 import type { User } from '../server/logic';
 import { useContent, useUser, isAdmin, Tabs, Err, Md, Modal, MapThumb, useToast, useAsync, lvl, gold, type Site } from '../ui/kit';
 import PresetEditor, { stepsText } from '../ui/PresetEditor';
@@ -385,6 +386,32 @@ function RollsAdmin() {
   );
 }
 
+function SeedBanner() {
+  const [missing, setMissing] = useState<string[]>([]);
+  const [msg, setMsg] = useState('');
+  const { reload } = useContent();
+  useEffect(() => {
+    if (!ONLINE || !sb) return;
+    sb.from('content').select('key').then(({ data }) => {
+      const have = new Set((data ?? []).map((r: { key: string }) => r.key));
+      setMissing(Object.keys(DEFAULT_CONTENT).filter((k) => !have.has(k)));
+    });
+  }, []);
+  if (!missing.length) return null;
+  const seed = async () => {
+    try {
+      const r = await call<{ seeded: string[] }>('content.seed', { values: Object.fromEntries(missing.map((k) => [k, DEFAULT_CONTENT[k]])) });
+      setMsg(`Saved online: ${r.seeded.join(', ')}`); setMissing([]); invalidate(); reload();
+    } catch (e) { setMsg((e as Error).message); }
+  };
+  return (
+    <div className="note row" style={{ marginBottom: 16 }}>
+      <span>The site's starting data (maps, presets, rules …) is not saved in the online database yet: {missing.join(', ')}.</span>
+      <button className="btn small primary" onClick={seed}>Save it online now</button>{msg && <span className="small">{msg}</span>}
+    </div>
+  );
+}
+
 export default function Admin() {
   const user = useUser();
   const [qs, setQs] = useSearchParams();
@@ -394,6 +421,7 @@ export default function Admin() {
   return (
     <>
       <h1>Admin</h1>
+      <SeedBanner />
       <Tabs value={tab} onChange={(v) => setQs({ tab: v })} items={items} />
       {tab === 'maps' && <MapsAdmin />}
       {tab === 'types' && <TypesAdmin />}

@@ -95,3 +95,10 @@ create policy "maps admin write" on storage.objects for insert to authenticated
 drop policy if exists "maps admin update" on storage.objects;
 create policy "maps admin update" on storage.objects for update to authenticated
   using (bucket_id = 'maps' and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('head','admin')));
+
+-- Table privileges (this project does not grant API access to new tables automatically)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.profiles, public.content, public.tournaments, public.sets to anon, authenticated;
+grant update (name) on public.profiles to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
