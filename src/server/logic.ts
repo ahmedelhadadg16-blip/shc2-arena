@@ -111,18 +111,23 @@ type Req = Record<string, any> & { op: string };
 export async function handle(store: Store, req: Req, user: User | null, now = Date.now()): Promise<any> {
   const rng = rngFrom(makeSeed());
   const draftOp = async (fn: (s: DraftState, side: Side | 0, ctx: { organizer: boolean; look: D.MapLookup }) => DraftState, allowOrganizer = false) => {
-    const row = await store.getDraft(req.id);
-    if (!row) throw new ApiError('Draft not found.', 404);
-    let side = sideFromToken(row.secrets, req.token);
-    const role = await tournamentRole(store, row.state, user);
-    if (!side && role.side) side = role.side;
-    if (!side && !(allowOrganizer && role.organizer)) deny('Open your own player link to do this.');
     const { look } = await mapsOf(store);
-    const next = fn(row.state, side, { organizer: role.organizer, look });
-    await store.putDraft(next, null, row.state.version);
-    await store.notify('d:' + next.id);
-    if (next.tournament) await syncTournament(store, next);
-    return D.publicView(next, side);
+    let next: DraftState | null = null; let side: Side | 0 = 0;
+    for (let attempt = 0; ; attempt++) {
+      // two clicks at the same moment: re-read and re-check the newest state (safe — every rule is checked again)
+      const row = await store.getDraft(req.id);
+      if (!row) throw new ApiError('Draft not found.', 404);
+      side = sideFromToken(row.secrets, req.token);
+      const role = await tournamentRole(store, row.state, user);
+      if (!side && role.side) side = role.side;
+      if (!side && !(allowOrganizer && role.organizer)) deny('Open your own player link to do this.');
+      next = fn(row.state, side, { organizer: role.organizer, look });
+      try { await store.putDraft(next, null, row.state.version); break; }
+      catch (e) { if (attempt < 4 && /changed the draft/.test((e as Error).message)) continue; throw e; }
+    }
+    await store.notify('d:' + next!.id);
+    if (next!.tournament) await syncTournament(store, next!);
+    return D.publicView(next!, side);
   };
 
   switch (req.op) {

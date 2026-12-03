@@ -1115,15 +1115,25 @@ async function finishIfDone(store2, t) {
 async function handle(store2, req, user, now = Date.now()) {
   const rng = rngFrom(makeSeed());
   const draftOp = async (fn, allowOrganizer = false) => {
-    const row = await store2.getDraft(req.id);
-    if (!row) throw new ApiError("Draft not found.", 404);
-    let side = sideFromToken(row.secrets, req.token);
-    const role = await tournamentRole(store2, row.state, user);
-    if (!side && role.side) side = role.side;
-    if (!side && !(allowOrganizer && role.organizer)) deny("Open your own player link to do this.");
     const { look } = await mapsOf(store2);
-    const next = fn(row.state, side, { organizer: role.organizer, look });
-    await store2.putDraft(next, null, row.state.version);
+    let next = null;
+    let side = 0;
+    for (let attempt = 0; ; attempt++) {
+      const row = await store2.getDraft(req.id);
+      if (!row) throw new ApiError("Draft not found.", 404);
+      side = sideFromToken(row.secrets, req.token);
+      const role = await tournamentRole(store2, row.state, user);
+      if (!side && role.side) side = role.side;
+      if (!side && !(allowOrganizer && role.organizer)) deny("Open your own player link to do this.");
+      next = fn(row.state, side, { organizer: role.organizer, look });
+      try {
+        await store2.putDraft(next, null, row.state.version);
+        break;
+      } catch (e) {
+        if (attempt < 4 && /changed the draft/.test(e.message)) continue;
+        throw e;
+      }
+    }
     await store2.notify("d:" + next.id);
     if (next.tournament) await syncTournament(store2, next);
     return publicView(next, side);
