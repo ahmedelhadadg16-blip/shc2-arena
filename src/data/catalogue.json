@@ -8,20 +8,20 @@
   "players": "1v1",
   "thumb": "maps/thumbs/1x1-arena.webp",
   "file": "maps/files/1x1-arena.shmap",
-  "fileSize": 576219,
-  "briefing": "How to play? \nJust set to 7x taxes and fight!\n+220 Popularity, which means you dont need to reduce taxes to build an army quickly\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts\nSupply caches give 40 stone, 10 armor, 7 maces, and 400 gold  to the each players every 30 seconds \n2k gold at the start\n10 Crossbowmen at the start\nGold caches outside give 60 gold per minute",
+  "fileSize": 576811,
+  "briefing": "How to play? \nJust set to 7x taxes and fight!\n+220 Popularity, which means you don't need to reduce taxes to build an army quickly\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts\nSupply caches give 40 stone, 9 armor, 6 maces, and 470 gold  to the each players every 30 seconds \n1k gold at the start\n12 Crossbowmen at the start\nGold caches outside give 60 gold per minute",
   "positions": [
    "Position 1",
    "Position 2"
   ],
   "settings": {
-   "gold": 2000,
+   "gold": 1000,
    "res": null,
    "food": null,
    "weap": null,
    "pt": null,
    "notes": "+220 popularity",
-   "source": "Steam"
+   "source": "map file"
   },
   "pt": null,
   "active": true,
@@ -383,10 +383,10 @@
    "Position 2"
   ],
   "settings": {
-   "gold": 2500,
-   "res": "high",
-   "food": "none",
-   "weap": "high",
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
    "pt": 1,
    "source": "map file"
   },
@@ -394,8 +394,8 @@
   "active": true,
   "thumb": "maps/thumbs/death-maze.webp",
   "file": "maps/files/death-maze.shmap",
-  "fileSize": 420141,
-  "briefing": "Rules: 2500 gold, high goods, no food, 1m peace time. +220 Popularity\nNO tax or food buildings, Big Towers, Barricades, Slaves, Conscripts, pikes, fire carts\nSupply caches give 300 wood, 30 stone, 6 maces, 60 gold every 30s / Supply caches in maze gives 1 iron every 20s / supply cahces outside the maze gives 15 wood every 15s",
+  "fileSize": 420462,
+  "briefing": "Rules: 1000 gold, med goods, 1m peace time. +220 Popularity\nNO tax or food buildings, Big Towers, Barricades, Slaves, Conscripts, pikes, fire carts\nSupply caches give 300 wood, 30 stone, 6 maces, 60 gold every 30s / Supply caches in maze gives 1 iron every 15s / supply cahces outside the maze gives 15 wood every 15s",
   "current": true
  },
  {
@@ -435,8 +435,8 @@
   "players": "1v1",
   "thumb": "maps/thumbs/desert-bandits.webp",
   "file": "maps/files/desert-bandits.shmap",
-  "fileSize": 429848,
-  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes, towers, assasins \nSupply caches give 15 stone, 5 armorer, 10 archer, 10 maces, 450 gold every 30s / Supply caches in black island give 1 armorer every90s, other supply caches in green land gives 1 mace every 90s / supply caches in brown land gives 1 bow, 1 xbow every 90s",
+  "fileSize": 430440,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes, towers, traps, assasins \nSupply caches give 10 stone, 3 armorer, 10 archer, 7 maces, 225 gold every 30s / Supply caches in black island give 1 armorer every90s, other supply caches in green land gives 1 mace every 90s / supply caches in brown land gives 1 bow, 1 xbow every 90s",
   "positions": [
    "Position 1",
    "Position 2"
@@ -483,11 +483,38 @@
   "current": false
  },
  {
+  "id": "desert-spires",
+  "name": "Desert Spires",
+  "edition": "",
+  "workshopId": "3851476964",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/desert-spires.webp",
+  "file": "maps/files/desert-spires.shmap",
+  "fileSize": 531383,
+  "briefing": "NO: fire carts  / horse archer / cons / slaves / big towers\nStarting goods: 2500 gold, high res, high food, high weapons, 15 houses, stocks give 2 maces\nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 2500,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 10,
+   "source": "map file"
+  },
+  "pt": 10,
+  "active": true,
+  "current": true
+ },
+ {
   "id": "desert-spires-2024",
   "name": "Desert Spires",
   "edition": "2024",
   "workshopId": "3430640748",
-  "category": "eco",
+  "category": "unsorted",
   "players": "1v1",
   "thumb": "maps/thumbs/desert-spires-2024.webp",
   "file": "maps/files/desert-spires-2024.shmap",
@@ -506,9 +533,9 @@
    "notes": "All on. Catapults vs troops allowed. No fire carts.",
    "source": "map file"
   },
-  "active": true,
+  "active": false,
   "pt": 10,
-  "current": true
+  "current": false
  },
  {
   "id": "desert-winds",
@@ -627,6 +654,34 @@
   "current": true
  },
  {
+  "id": "fighting-ring",
+  "name": "Fighting Ring",
+  "edition": "",
+  "workshopId": "3851443608",
+  "category": "220",
+  "players": "1v1",
+  "thumb": "maps/thumbs/fighting-ring.webp",
+  "file": "maps/files/fighting-ring.shmap",
+  "fileSize": 547075,
+  "briefing": "original version (1v1 arena) made by Hawt\nHow to play? \nJust set to 7x taxes and fight!\n+220 Popularity, which means you don't need to reduce taxes to build an army quickly\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes\nSupply caches give 40 stone, 7 armor, 10 maces, and 400 gold  to the each players every 30 seconds \nsupply caches outside give 1 armor every 45s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": null,
+   "res": null,
+   "food": null,
+   "weap": null,
+   "pt": null,
+   "notes": "+220 popularity",
+   "source": "map file"
+  },
+  "pt": null,
+  "active": true,
+  "current": true
+ },
+ {
   "id": "fortress",
   "name": "Fortress",
   "edition": "",
@@ -695,11 +750,38 @@
   "current": true
  },
  {
+  "id": "glory-heights",
+  "name": "Glory Heights",
+  "edition": "",
+  "workshopId": "3851472155",
+  "category": "unsorted",
+  "players": "1v1",
+  "thumb": "maps/thumbs/glory-heights.webp",
+  "file": "maps/files/glory-heights.shmap",
+  "fileSize": 453886,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO tax Buildings, no armorer or pike workshop, Towers, walls, traps, Barricades, Slaves, Conscripts, fire carts \nSupply caches give 250 wood, 15 stone, 3 armor, 10 archer, 50 gold every 30s / Supply caches in black island give 10 wood every 15s / other give 1 iron every 15s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": false,
+  "current": true
+ },
+ {
   "id": "glory-heights-2024",
   "name": "Glory Heights",
   "edition": "2024",
   "workshopId": "3443257893",
-  "category": "eco",
+  "category": "unsorted",
   "players": "1v1",
   "thumb": "maps/thumbs/glory-heights-2024.webp",
   "file": "maps/files/glory-heights-2024.shmap",
@@ -718,8 +800,35 @@
    "notes": "",
    "source": "map file"
   },
-  "active": true,
+  "active": false,
   "pt": 5,
+  "current": false
+ },
+ {
+  "id": "gorge",
+  "name": "Gorge",
+  "edition": "",
+  "workshopId": "3851474121",
+  "category": "eco",
+  "players": "1v1",
+  "thumb": "maps/thumbs/gorge.webp",
+  "file": "maps/files/gorge.shmap",
+  "fileSize": 552840,
+  "briefing": "NO: pikes ws, horse archers\nStarting goods: 3750 gold, high res, high food, high weapons, 18 houses, stocks in middle give 3 pikes, in very sides give 1 pike, rest give 2 \nPeace: 10",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 3750,
+   "res": "high",
+   "food": "high",
+   "weap": "high",
+   "pt": 10,
+   "source": "map file"
+  },
+  "pt": 10,
+  "active": true,
   "current": true
  },
  {
@@ -727,7 +836,7 @@
   "name": "Gorge",
   "edition": "2024",
   "workshopId": "3322307997",
-  "category": "eco",
+  "category": "unsorted",
   "players": "1v1",
   "thumb": "maps/thumbs/gorge-2024.webp",
   "file": "maps/files/gorge-2024.shmap",
@@ -746,9 +855,9 @@
    "notes": "",
    "source": "map file"
   },
-  "active": true,
+  "active": false,
   "pt": 10,
-  "current": true
+  "current": false
  },
  {
   "id": "grasslands-2023",
@@ -1038,10 +1147,10 @@
    "Position 2"
   ],
   "settings": {
-   "gold": 2500,
-   "res": "high",
-   "food": "none",
-   "weap": "high",
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
    "pt": 1,
    "source": "map file"
   },
@@ -1049,8 +1158,8 @@
   "active": true,
   "thumb": "maps/thumbs/land-of-chivalry.webp",
   "file": "maps/files/land-of-chivalry.shmap",
-  "fileSize": 444042,
-  "briefing": "Rules: 2500 gold, high goods, no food, 1m peace time. +220 Popularity, 10 houses\nNO tax or food buildings, armorer workshop, Big Towers, Barricades, Slaves, Conscripts, pikes, horse archer, engine towers, trebs, towers\nSupply caches give 250 wood, 50 stone, 5 armorer, 250 gold every 30s / Supply caches in the map give 1 armorer each 60s, in blank land it is 1 armorer every 30s",
+  "fileSize": 444248,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time, +220 Popularity, 10 houses\nNO tax or food buildings, armorer workshop, Big Towers, Barricades, Slaves, Conscripts, pikes, horse archer, engine towers, trebs, towers\nSupply caches give 250 wood, 50 stone, 5 armorer, 250 gold every 30s / Supply caches in the map give 1 armorer each 60s, in blank land it is 1 armorer every 30s",
   "current": true
  },
  {
@@ -1616,8 +1725,8 @@
   "active": true,
   "thumb": "maps/thumbs/scorched-valley.webp",
   "file": "maps/files/scorched-valley.shmap",
-  "fileSize": 554379,
-  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity, 6 houses\nNO tax or food buildings, armorer workshop, pike workshop, Big Towers, Barricades, Slaves, Conscripts, horse archer \nSupply caches give 150 wood, 20 stone, 4 armorer, 0 gold every 30s / Supply caches in upper land gives 15 wood every 20s / supply cashes in lower land gives 1 iron every 12s",
+  "fileSize": 554740,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity, 6 houses\nNO tax or food buildings, armorer workshop, pike workshop, Big Towers, Barricades, Slaves, Conscripts, horse archer \nSupply caches give 150 wood, 20 stone, 3 armorer, 0 gold every 30s / Supply caches in upper land gives 15 wood every 20s / supply cashes in lower land gives 1 iron every 12s",
   "current": true
  },
  {
@@ -1728,7 +1837,7 @@
     "all"
    ]
   },
-  "rules": "Steam page: Gold min 500 / max 3.75k · Goods min low / max high · Peace 1 / 5 / 10 · Trade: no resources buy, no food buy, no weapons buy, or all"
+  "rules": "Steam page: Gold min 500 / max 3.75k \u00b7 Goods min low / max high \u00b7 Peace 1 / 5 / 10 \u00b7 Trade: no resources buy, no food buy, no weapons buy, or all"
  },
  {
   "id": "supremacy",
@@ -1913,7 +2022,7 @@
     "all"
    ]
   },
-  "rules": "Steam page: Gold 0 - 1k · Goods min low / max high · Peace 1 / 5 · Trade: no resources buy, no food buy, no weapons buy, or all · Original map by Letonetma"
+  "rules": "Steam page: Gold 0 - 1k \u00b7 Goods min low / max high \u00b7 Peace 1 / 5 \u00b7 Trade: no resources buy, no food buy, no weapons buy, or all \u00b7 Original map by Letonetma"
  },
  {
   "id": "the-court-2024",
@@ -1980,8 +2089,8 @@
   "players": "1v1",
   "thumb": "maps/thumbs/the-last-stand.webp",
   "file": "maps/files/the-last-stand.shmap",
-  "fileSize": 611230,
-  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes \nSupply caches give 50 stone,8 armorer, 12 maces, 450 gold every 30s / Supply caches in the middle flower gives 1 mace every 90s, supply caches in the sided 2 flowers gives 1 armorer every 120s",
+  "fileSize": 598874,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity\nNO Economy Buildings, Houses, Big Towers, Barricades, Slaves, Conscripts, pikes \nSupply caches give 50 stone,4 armorer, 8 maces, 300 gold every 30s / Supply caches in the middle flower gives 1 mace every 90s, supply caches in the sided 2 flowers gives 1 armorer every 120s",
   "positions": [
    "Position 1",
    "Position 2"
@@ -2139,6 +2248,33 @@
   "file": "maps/files/the-trench.shmap",
   "fileSize": 572623,
   "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity, 16 houses, 20 pots \nNO buildings except pots, no towers or traps or wall, Barricades, Slaves, Conscripts, pikes \nSupply caches give 100 wood, 15 stone, 5 armorer, 5 maces  every 30s / Supply caches close to players gives 10 wood every 15s / supply cashes in middle gives 1 xbow every 60s",
+  "current": true
+ },
+ {
+  "id": "twilight-canyon",
+  "name": "Twilight Canyon",
+  "edition": "",
+  "workshopId": "3851414462",
+  "category": "hybrid",
+  "players": "1v1",
+  "thumb": "maps/thumbs/twilight-canyon.webp",
+  "file": "maps/files/twilight-canyon.shmap",
+  "fileSize": 665941,
+  "briefing": "Rules: 1000 gold, medium goods, 1m peace time. +220 Popularity, 12 houses\nNO tax or food buildings, armorer workshop, pike workshop, Big Towers, Barricades, Slaves, traps, assassins. Conscripts, manlets\nSupply caches give 300 wood, 40 stone, 7 swords every 30s / Supply caches gives 1 iron every 20s, supply caches in barricades gives 1 iron every 10s",
+  "positions": [
+   "Position 1",
+   "Position 2"
+  ],
+  "settings": {
+   "gold": 1000,
+   "res": "med",
+   "food": "med",
+   "weap": "med",
+   "pt": 1,
+   "source": "map file"
+  },
+  "pt": 1,
+  "active": true,
   "current": true
  },
  {

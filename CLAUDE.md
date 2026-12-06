@@ -76,6 +76,17 @@ Add `?local` to the URL of a production build to force test mode.
   from the game files) must stay inside min/max (default 1500–9000); maps with their own limits in their rules text are followed.
 - Map types: 1v1 eco, 220, hybrid, unique, random, basic, with advantage, 2v1, 3v1, 2v2, FFA.
 
+## Updating maps from Steam
+
+- Collections: eco 3846523130, 220 3846523943, hybrid 3850092261 (hidden from the API — ask Ahmed), random 3474020136.
+  Read them with the public Steam API (no key): `ISteamRemoteStorage/GetCollectionDetails/v1` and `GetPublishedFileDetails/v1`
+  (POST). The workshop web pages often answer 429 to automated fetches.
+- Files: `C:\Program Files (x86)\Steam\steamapps\workshop\content890\<id>\*.shmap` (a zip). `briefing` = the map's
+  `briefing_text.dat` (4-byte length + text); thumb = its `map_preview_400.jpg` → 400×400 webp in `public/maps/thumbs`.
+- Rules text "NO Economy Buildings, Houses" = 220; "NO tax or food buildings" + houses = hybrid.
+- Ship it: change `src/data/catalogue.json` + `public/maps`, add an entry to `src/data/mapUpdates.ts`, deploy, then an admin
+  clicks **Apply** in Admin → Maps (the online list is the source of truth; photos/rules/positions set there are kept).
+
 ## Style of the site
 
 - Plain, short English: many players are not native speakers. Say what happens, not how it works inside.

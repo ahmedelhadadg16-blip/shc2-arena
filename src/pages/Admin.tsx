@@ -6,6 +6,7 @@ import { DEFAULT_RR_CONFIG, LOBBY_GOLD, MARKET_VALUES, PEACE_OPTIONS, distributi
 import { score } from '../engine/draft';
 import { call, invalidate, uploadFile, ONLINE, sb } from '../lib/api';
 import { DEFAULT_CONTENT } from '../data/defaults';
+import { MAP_UPDATES, mapChanges, applyChanges, type MapChange } from '../data/mapUpdates';
 import type { User } from '../server/logic';
 import { useContent, useUser, isAdmin, Tabs, Err, Md, Modal, MapThumb, useToast, useAsync, lvl, gold, type Site } from '../ui/kit';
 import PresetEditor, { stepsText } from '../ui/PresetEditor';
@@ -25,6 +26,52 @@ function useSaver() {
 }
 
 /* ---------------- maps ---------------- */
+
+// New map versions that ship with the site reach the online list only when an admin applies them.
+function MapUpdatesBanner() {
+  const { maps, categories, reload } = useContent();
+  const toast = useToast();
+  const applied = useAsync(() => call<string[] | null>('content.get', { key: 'mapUpdates' }), []);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<unknown>(null);
+  if (applied.loading) return null;
+  const done = applied.data ?? [];
+  const u = MAP_UPDATES.find((x) => !done.includes(x.id) && mapChanges(maps, x).length);
+  if (!u) return null;
+  const changes = mapChanges(maps, u);
+  const cat = (id: string) => categories.find((c) => c.id === id)?.name ?? id;
+  const say = (c: MapChange) => {
+    if (c.isNew) return `new map · ${cat(c.next.category)}${c.next.active ? '' : ' (not in rotation)'}`;
+    const f = new Set(c.fields), out: string[] = [];
+    if (f.has('file') || f.has('fileSize')) out.push('new map file');
+    if (f.has('briefing')) out.push('new rules text');
+    if (f.has('settings') || f.has('pt')) out.push('new start settings');
+    if (f.has('thumb')) out.push('new photo');
+    if (f.has('category')) out.push(`type → ${cat(c.next.category)}`);
+    if (f.has('active')) out.push(c.next.active ? 'back in rotation' : 'out of rotation');
+    if (f.has('current') && !c.next.current) out.push('older version');
+    if (f.has('name') || f.has('edition') || f.has('workshopId') || f.has('players')) out.push('Steam details');
+    return out.join(', ');
+  };
+  const finish = async (apply: boolean) => {
+    setBusy(true); setErr(null);
+    try {
+      if (apply) await call('content.set', { key: 'maps', value: applyChanges(maps, changes) });
+      await call('content.set', { key: 'mapUpdates', value: [...done, u.id] });
+      invalidate(); reload(); applied.reload(); toast(apply ? 'Map update applied' : 'Map update skipped');
+    } catch (e) { setErr(e); }
+    setBusy(false);
+  };
+  return (
+    <div className="note stack" style={{ marginBottom: 16 }}>
+      <b>{u.title}: {changes.length} map changes are ready</b>
+      <ul className="small" style={{ margin: 0 }}>{changes.map((c) => <li key={c.id}><b>{c.name}</b>{c.next.edition ? ` ${c.next.edition}` : ''} — {say(c)}</li>)}</ul>
+      <p className="muted small" style={{ margin: 0 }}>Photos, extra rules and positions you set here are kept.</p>
+      <Err e={err} />
+      <div className="row"><button className="btn small primary" disabled={busy} onClick={() => finish(true)}>Apply</button><button className="btn small ghost" disabled={busy} onClick={() => finish(false)}>Skip</button></div>
+    </div>
+  );
+}
 
 function MapEditor({ m, onSave, onClose }: { m: MapDef; onSave: (m: MapDef) => void; onClose: () => void }) {
   const { categories } = useContent();
@@ -107,6 +154,7 @@ function MapsAdmin() {
   const quick = (id: string, patch: Partial<MapDef>) => save('maps', maps.map((x) => (x.id === id ? { ...x, ...patch } : x)));
   return (
     <div className="stack">
+      <MapUpdatesBanner />
       <div className="row">
         <select value={cat} onChange={(e) => setCat(e.target.value)} style={{ maxWidth: 220 }}><option value="all">All types ({maps.length})</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name} ({maps.filter((m) => m.category === c.id).length})</option>)}</select>
         <input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 220 }} />
