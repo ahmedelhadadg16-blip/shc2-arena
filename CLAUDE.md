@@ -81,7 +81,7 @@ Add `?local` to the URL of a production build to force test mode.
 - Collections: eco 3846523130, 220 3846523943, hybrid 3850092261 (hidden from the API — ask Ahmed), random 3474020136.
   Read them with the public Steam API (no key): `ISteamRemoteStorage/GetCollectionDetails/v1` and `GetPublishedFileDetails/v1`
   (POST). The workshop web pages often answer 429 to automated fetches.
-- Files: `C:\Program Files (x86)\Steam\steamapps\workshop\content890\<id>\*.shmap` (a zip). `briefing` = the map's
+- Files: `C:\Program Files (x86)\Steam\steamapps\workshop\content\232890\<id>\*.shmap` (a zip). `briefing` = the map's
   `briefing_text.dat` (4-byte length + text); thumb = its `map_preview_400.jpg` → 400×400 webp in `public/maps/thumbs`.
 - Rules text "NO Economy Buildings, Houses" = 220; "NO tax or food buildings" + houses = hybrid.
 - Ship it: change `src/data/catalogue.json` + `public/maps`, add an entry to `src/data/mapUpdates.ts`, deploy, then an admin
