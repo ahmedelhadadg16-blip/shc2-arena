@@ -754,7 +754,7 @@
   "name": "Glory Heights",
   "edition": "",
   "workshopId": "3851472155",
-  "category": "unsorted",
+  "category": "hybrid",
   "players": "1v1",
   "thumb": "maps/thumbs/glory-heights.webp",
   "file": "maps/files/glory-heights.shmap",
@@ -773,7 +773,7 @@
    "source": "map file"
   },
   "pt": 1,
-  "active": false,
+  "active": true,
   "current": true
  },
  {

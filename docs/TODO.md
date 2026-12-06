@@ -12,8 +12,6 @@ Updated 6 Dec 2026. Tick items off here when they are done.
 - [ ] **Rules page.** Admin → Rules page: check the text copied from the 2023/2025 rules.
 - [ ] **Eco peace times.** Since the 6 Dec Steam update 8 of the 10 eco maps have 10-min peace and a tournament pool allows
       only 2 of those, so EVERY pool gets both Prairie and Seven Kingdoms (the only 5-min eco maps) until more eco maps use 5 min.
-- [ ] **Glory Heights (new, Steam 3851472155)** is a 1000-gold / 1-min-peace remake that left the eco collection. It sits in
-      "Not sorted yet" — Admin → Maps → set its type (probably Hybrid) and tick "In rotation".
 - [ ] **The Trench** (hybrid) — not subscribed on the PC, so its file was not checked against Steam on 6 Dec.
 - [ ] Give a helper access: GitHub repo → Settings → Collaborators; Supabase → Organization → Members.
 
